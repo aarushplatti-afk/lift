@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Icon } from '../ui/Icon';
 import { useNow } from '../../hooks/useNow';
 import { elapsedMs } from '../../lib/calc/duration';
 import { formatDurationInput } from '../../lib/duration';
@@ -21,8 +22,9 @@ export function WorkoutMiniBar() {
       onClick={() => {
         navigate('/workout/active');
       }}
-      className="pl-safe pr-safe fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 flex h-12 items-center justify-center gap-2 border-t border-border bg-accent text-body-sm font-semibold text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+      className="pl-safe pr-safe fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 flex h-12 items-center justify-center gap-2 border-t border-border/60 bg-surface/80 text-body-sm font-semibold text-primary backdrop-blur-xl transition-colors active:bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
     >
+      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent shadow-glow-sm" />
       <span>Workout in progress</span>
       <span aria-hidden="true">·</span>
       <span className="tabular-nums">{formatElapsed(elapsedMs(startedAt, now))}</span>
@@ -41,7 +43,10 @@ export function WorkoutMiniBar() {
         </>
       )}
       <span aria-hidden="true">·</span>
-      <span>Resume</span>
+      <span className="flex items-center text-accent">
+        Resume
+        <Icon name="chevron-right" size={18} />
+      </span>
     </button>
   );
 }

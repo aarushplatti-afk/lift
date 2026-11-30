@@ -14,7 +14,7 @@ export function IconButton({
   return (
     <button
       type={type}
-      className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-primary transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent active:opacity-70 disabled:opacity-50 ${className}`}
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-primary transition-[opacity,background-color] duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent active:bg-surface-2 active:opacity-80 disabled:opacity-50 ${className}`}
       {...rest}
     >
       {children}

@@ -1,4 +1,6 @@
 import { useId } from 'react';
+import { FIELD_BASE, fieldBorder } from './fieldStyles';
+import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 
 interface SearchInputProps {
@@ -16,6 +18,11 @@ export function SearchInput({ value, onChange, label, placeholder }: SearchInput
         {label}
       </label>
       <div className="relative">
+        <Icon
+          name="search"
+          size={20}
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-secondary"
+        />
         <input
           id={id}
           type="search"
@@ -29,7 +36,7 @@ export function SearchInput({ value, onChange, label, placeholder }: SearchInput
           onChange={(e) => {
             onChange(e.target.value);
           }}
-          className="min-h-tap w-full appearance-none rounded-control border border-border bg-surface-2 pl-3 pr-12 text-[max(16px,1rem)] text-primary placeholder:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-search-cancel-button]:appearance-none"
+          className={`${FIELD_BASE} min-h-tap w-full appearance-none pl-10 pr-12 ${fieldBorder(false)} [&::-webkit-search-cancel-button]:appearance-none`}
         />
         {value !== '' && (
           <IconButton

@@ -45,7 +45,7 @@ const TEXT_TOKENS = [
   'warning',
   'pr-gold',
 ];
-const SURFACES = ['bg', 'surface', 'surface-2'];
+const SURFACES = ['bg', 'surface', 'surface-2', 'surface-3'];
 
 describe.each([
   ['dark', dark],
@@ -63,7 +63,35 @@ describe.each([
     }
   }
 
-  it('on-accent on accent is at least 4.5:1', () => {
-    expect(ratio(theme['on-accent'] as Rgb, theme['accent'] as Rgb)).toBeGreaterThanOrEqual(4.5);
+  for (const fill of ['accent', 'accent-2']) {
+    it(`on-accent on ${fill} is at least 4.5:1`, () => {
+      expect(ratio(theme['on-accent'] as Rgb, theme[fill] as Rgb)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
+  it('accent-2 is defined and differs from accent', () => {
+    expect(theme['accent-2']).toBeDefined();
+    expect(theme['accent-2']).not.toEqual(theme['accent']);
+  });
+
+  it('glow token is defined', () => {
+    expect(theme['glow']).toBeDefined();
+  });
+
+  it('surfaces step in elevation order', () => {
+    const lum = (key: string): number => luminance(theme[key] as Rgb);
+    if (theme['bg'] === dark['bg']) {
+      expect(lum('bg')).toBeLessThan(lum('surface'));
+      expect(lum('surface')).toBeLessThan(lum('surface-2'));
+      expect(lum('surface-2')).toBeLessThan(lum('surface-3'));
+    } else {
+      expect(lum('bg')).toBeLessThanOrEqual(lum('surface'));
+      expect(lum('surface')).toBeGreaterThan(lum('surface-2'));
+      expect(lum('surface-2')).toBeGreaterThan(lum('surface-3'));
+    }
+  });
+
+  it('pr-gold stays distinct from accent', () => {
+    expect(theme['pr-gold']).not.toEqual(theme['accent']);
   });
 });

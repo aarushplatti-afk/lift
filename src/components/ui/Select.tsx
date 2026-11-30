@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { FIELD_BASE, fieldBorder } from './fieldStyles';
 import type { SelectHTMLAttributes } from 'react';
 
 interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id'> {
@@ -18,9 +19,7 @@ export function Select({ label, error, className = '', children, ...rest }: Sele
         id={id}
         aria-invalid={error !== undefined}
         aria-describedby={error !== undefined ? errorId : undefined}
-        className={`min-h-tap rounded-control border bg-surface-2 px-3 text-[max(16px,1rem)] text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
-          error !== undefined ? 'border-danger' : 'border-border'
-        } ${className}`}
+        className={`${FIELD_BASE} min-h-tap px-3 ${fieldBorder(error !== undefined)} ${className}`}
         {...rest}
       >
         {children}

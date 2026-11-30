@@ -1,62 +1,17 @@
-import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
+import { Icon, type IconName } from './Icon';
 
 interface TabDef {
   to: string;
   label: string;
-  icon: ReactNode;
+  icon: IconName;
 }
 
-const svgProps = {
-  width: 24,
-  height: 24,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const;
-
 const tabs: TabDef[] = [
-  {
-    to: '/',
-    label: 'Workout',
-    icon: (
-      <svg {...svgProps}>
-        <path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12" />
-      </svg>
-    ),
-  },
-  {
-    to: '/history',
-    label: 'History',
-    icon: (
-      <svg {...svgProps}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </svg>
-    ),
-  },
-  {
-    to: '/progress',
-    label: 'Progress',
-    icon: (
-      <svg {...svgProps}>
-        <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
-      </svg>
-    ),
-  },
-  {
-    to: '/exercises',
-    label: 'Exercises',
-    icon: (
-      <svg {...svgProps}>
-        <path d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    ),
-  },
+  { to: '/', label: 'Workout', icon: 'dumbbell' },
+  { to: '/history', label: 'History', icon: 'clock' },
+  { to: '/progress', label: 'Progress', icon: 'trend' },
+  { to: '/exercises', label: 'Exercises', icon: 'list' },
 ];
 
 export function TabBar() {
@@ -64,7 +19,7 @@ export function TabBar() {
     <nav
       aria-label="Main"
       data-hide-on-keyboard
-      className="pb-safe pl-safe pr-safe fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface"
+      className="pb-safe pl-safe pr-safe fixed inset-x-0 bottom-0 z-20 border-t border-border/60 bg-surface/80 backdrop-blur-xl"
     >
       <ul className="flex">
         {tabs.map((tab) => (
@@ -73,17 +28,21 @@ export function TabBar() {
               to={tab.to}
               end={tab.to === '/'}
               className={({ isActive }) =>
-                `flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-caption font-medium ${
-                  isActive ? 'text-accent' : 'text-secondary'
+                `flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-caption transition-colors motion-safe:duration-fast ${
+                  isActive ? 'font-semibold text-accent' : 'font-medium text-secondary'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {tab.icon}
-                  <span className={isActive ? 'underline underline-offset-4' : ''}>
-                    {tab.label}
+                  <span
+                    className={`flex h-8 w-14 items-center justify-center rounded-full transition-[background-color,box-shadow] motion-safe:duration-base ${
+                      isActive ? 'bg-accent-tint shadow-glow-sm' : ''
+                    }`}
+                  >
+                    <Icon name={tab.icon} strokeWidth={isActive ? 2.25 : 1.75} />
                   </span>
+                  <span>{tab.label}</span>
                 </>
               )}
             </NavLink>

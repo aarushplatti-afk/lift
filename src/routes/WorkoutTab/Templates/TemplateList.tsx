@@ -22,6 +22,7 @@ import type { Template } from '../../../types/domain';
 import { useExerciseMap } from '../useExerciseMap';
 import { TemplateOptionsSheet } from './TemplateOptionsSheet';
 import { TemplatePreviewSheet } from './TemplatePreviewSheet';
+import { Icon } from '../../../components/ui/Icon';
 
 const SAVE_FAILED = 'Couldn’t save. Storage may be full.';
 
@@ -107,7 +108,10 @@ export function TemplateList() {
   return (
     <section aria-labelledby="templates-heading" className="mt-2 flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <h2 id="templates-heading" className="text-title-sm font-semibold">
+        <h2
+          id="templates-heading"
+          className="px-1 text-caption font-semibold uppercase tracking-wider text-secondary"
+        >
           Templates
         </h2>
         <Button variant="ghost" onClick={goNew}>
@@ -116,6 +120,7 @@ export function TemplateList() {
       </div>
       {templates !== null && templates.length === 0 && (
         <EmptyState
+          icon="clipboard"
           title="No templates yet"
           description="Save a routine you repeat, like Push Day, and start it in one tap."
           action={
@@ -138,7 +143,7 @@ export function TemplateList() {
           {templates.map((t) => (
             <li
               key={t.id}
-              className="flex items-center rounded-card border border-border bg-surface"
+              className="flex items-center rounded-card bg-surface shadow-card ring-1 ring-border/50"
             >
               <button
                 type="button"
@@ -146,14 +151,26 @@ export function TemplateList() {
                 onClick={() => {
                   setPreviewId(t.id);
                 }}
-                className="flex min-h-[72px] min-w-0 flex-1 flex-col justify-center rounded-card px-4 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent active:bg-surface-2"
+                className="flex min-h-[72px] min-w-0 flex-1 items-center gap-3 rounded-card px-3 py-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent active:bg-surface-2"
               >
-                <span className="truncate text-body font-semibold">{t.name}</span>
-                <span className="truncate text-body-sm text-secondary">
-                  {names ? templateSummary(t, names) : ''}
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-accent-tint text-accent"
+                >
+                  <Icon name="dumbbell" size={22} />
                 </span>
-                <span className="text-caption text-secondary">
-                  {formatLastUsed(t.lastUsedAt, now)}
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate text-body font-semibold">{t.name}</span>
+                  <span className="truncate text-body-sm text-secondary">
+                    {names ? templateSummary(t, names) : ''}
+                  </span>
+                  <span className="flex gap-1 text-caption tabular-nums text-secondary">
+                    <span>
+                      {t.exercises.length} {t.exercises.length === 1 ? 'exercise' : 'exercises'}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatLastUsed(t.lastUsedAt, now)}</span>
+                  </span>
                 </span>
               </button>
               <IconButton
@@ -162,17 +179,7 @@ export function TemplateList() {
                   setOptionsId(t.id);
                 }}
               >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="5" r="2" />
-                  <circle cx="12" cy="12" r="2" />
-                  <circle cx="12" cy="19" r="2" />
-                </svg>
+                <Icon name="more-vertical" />
               </IconButton>
             </li>
           ))}

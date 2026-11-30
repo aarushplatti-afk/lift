@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Icon } from './Icon';
 
 interface ToggleProps {
   label: string;
@@ -36,16 +37,18 @@ export function Toggle({ label, checked, onChange, description, disabled = false
       </span>
       <span
         aria-hidden="true"
-        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-border ${
-          checked ? 'bg-accent' : 'bg-surface-2'
+        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors motion-safe:duration-base ${
+          checked
+            ? 'bg-gradient-accent shadow-glow-sm'
+            : 'bg-surface-3 ring-1 ring-inset ring-secondary/40'
         }`}
       >
         <span
-          className={`absolute left-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-surface text-body-sm font-bold leading-none text-primary shadow-lg motion-safe:transition-transform ${
+          className={`absolute left-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-surface text-accent shadow-raised motion-safe:transition-transform motion-safe:duration-base motion-safe:ease-spring ${
             checked ? 'translate-x-5' : 'translate-x-0'
           }`}
         >
-          {checked ? '✓' : ''}
+          {checked ? <Icon name="check" size={14} strokeWidth={3} /> : null}
         </span>
       </span>
     </button>

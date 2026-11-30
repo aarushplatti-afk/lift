@@ -17,6 +17,7 @@ import { isVibrationSupported } from '../lib/platform/haptics';
 import { isWakeLockSupported } from '../lib/platform/wakeLock';
 import { useSettingsStore } from '../store/settings';
 import type { ThemePref, Unit } from '../types/domain';
+import { Icon } from '../components/ui/Icon';
 
 const UNIT_OPTIONS: readonly { value: Unit; label: string }[] = [
   { value: 'lb', label: 'lb' },
@@ -50,114 +51,104 @@ export function SettingsPage() {
               navigate(-1);
             }}
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
+            <Icon name="chevron-left" />
           </IconButton>
         }
       />
-      <div className="pl-safe pr-safe pb-safe flex flex-col gap-6 p-4">
-        <Section title="Units">
-          <SegmentedControl
-            label="Weight unit"
-            options={UNIT_OPTIONS}
-            value={settings.unit}
-            onChange={(unit) => {
-              saveSetting({ unit });
-            }}
-          />
-          <p className="text-body-sm text-secondary tabular-nums">
-            Example: 100 kg = {formatWeight(100, settings.unit, { withUnit: true })}
-          </p>
-        </Section>
-
-        <Section title="Appearance">
-          <SegmentedControl
-            label="Theme"
-            options={THEME_OPTIONS}
-            value={settings.theme}
-            onChange={(theme) => {
-              saveSetting({ theme });
-            }}
-          />
-        </Section>
-
-        <Section title="Workout">
-          <Stepper
-            label="Default rest time"
-            value={settings.defaultRestSeconds}
-            min={REST_MIN_SEC}
-            max={REST_MAX_SEC}
-            step={REST_STEP_SEC}
-            format={formatDurationInput}
-            onChange={(defaultRestSeconds) => {
-              saveSetting({ defaultRestSeconds });
-            }}
-          />
-          <Toggle
-            label="Auto-start rest timer"
-            checked={settings.restTimerAutoStart}
-            onChange={(restTimerAutoStart) => {
-              saveSetting({ restTimerAutoStart });
-            }}
-          />
-          <Toggle
-            label="Sound"
-            description="Chime when rest ends. Muted by the silent switch on iPhone."
-            checked={settings.soundEnabled}
-            onChange={(soundEnabled) => {
-              saveSetting({ soundEnabled });
-            }}
-          />
-          {isVibrationSupported() && (
-            <Toggle
-              label="Haptics"
-              checked={settings.hapticsEnabled}
-              onChange={(hapticsEnabled) => {
-                saveSetting({ hapticsEnabled });
+      <div className="pl-safe pr-safe">
+        <div className="pb-safe flex flex-col gap-6 p-4">
+          <Section title="Units">
+            <SegmentedControl
+              label="Weight unit"
+              options={UNIT_OPTIONS}
+              value={settings.unit}
+              onChange={(unit) => {
+                saveSetting({ unit });
               }}
             />
-          )}
-          <Toggle
-            label="Keep screen awake"
-            description={
-              isWakeLockSupported()
-                ? 'While the workout screen is open.'
-                : 'Not supported in this browser.'
-            }
-            disabled={!isWakeLockSupported()}
-            checked={settings.keepScreenAwakeDuringWorkout}
-            onChange={(keepScreenAwakeDuringWorkout) => {
-              saveSetting({ keepScreenAwakeDuringWorkout });
-            }}
-          />
-        </Section>
+            <p className="text-body-sm text-secondary tabular-nums">
+              Example: 100 kg = {formatWeight(100, settings.unit, { withUnit: true })}
+            </p>
+          </Section>
 
-        <Section title="Bodyweight">
-          <GoalWeightField
-            goalKg={settings.bodyweightGoalKg}
-            unit={settings.unit}
-            onSave={(bodyweightGoalKg) => {
-              saveSetting({ bodyweightGoalKg });
-            }}
-          />
-        </Section>
+          <Section title="Appearance">
+            <SegmentedControl
+              label="Theme"
+              options={THEME_OPTIONS}
+              value={settings.theme}
+              onChange={(theme) => {
+                saveSetting({ theme });
+              }}
+            />
+          </Section>
 
-        <AccountSyncSection />
+          <Section title="Workout">
+            <Stepper
+              label="Default rest time"
+              value={settings.defaultRestSeconds}
+              min={REST_MIN_SEC}
+              max={REST_MAX_SEC}
+              step={REST_STEP_SEC}
+              format={formatDurationInput}
+              onChange={(defaultRestSeconds) => {
+                saveSetting({ defaultRestSeconds });
+              }}
+            />
+            <Toggle
+              label="Auto-start rest timer"
+              checked={settings.restTimerAutoStart}
+              onChange={(restTimerAutoStart) => {
+                saveSetting({ restTimerAutoStart });
+              }}
+            />
+            <Toggle
+              label="Sound"
+              description="Chime when rest ends. Muted by the silent switch on iPhone."
+              checked={settings.soundEnabled}
+              onChange={(soundEnabled) => {
+                saveSetting({ soundEnabled });
+              }}
+            />
+            {isVibrationSupported() && (
+              <Toggle
+                label="Haptics"
+                checked={settings.hapticsEnabled}
+                onChange={(hapticsEnabled) => {
+                  saveSetting({ hapticsEnabled });
+                }}
+              />
+            )}
+            <Toggle
+              label="Keep screen awake"
+              description={
+                isWakeLockSupported()
+                  ? 'While the workout screen is open.'
+                  : 'Not supported in this browser.'
+              }
+              disabled={!isWakeLockSupported()}
+              checked={settings.keepScreenAwakeDuringWorkout}
+              onChange={(keepScreenAwakeDuringWorkout) => {
+                saveSetting({ keepScreenAwakeDuringWorkout });
+              }}
+            />
+          </Section>
 
-        <DataSection />
+          <Section title="Bodyweight">
+            <GoalWeightField
+              goalKg={settings.bodyweightGoalKg}
+              unit={settings.unit}
+              onSave={(bodyweightGoalKg) => {
+                saveSetting({ bodyweightGoalKg });
+              }}
+            />
+          </Section>
 
-        <AboutSection />
+          <AccountSyncSection />
+
+          <DataSection />
+
+          <AboutSection />
+        </div>
       </div>
     </>
   );

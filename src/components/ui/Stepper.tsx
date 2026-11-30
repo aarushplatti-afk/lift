@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 
 interface StepperProps {
@@ -21,7 +22,7 @@ export function Stepper({ label, value, min, max, step, format, onChange }: Step
           onClick={() => {
             onChange(Math.max(min, value - step));
           }}
-          className="border border-border bg-surface-2 text-title-sm"
+          className="bg-surface-3 shadow-card"
         >
           <span aria-hidden="true">−</span>
         </IconButton>
@@ -37,9 +38,9 @@ export function Stepper({ label, value, min, max, step, format, onChange }: Step
           onClick={() => {
             onChange(Math.min(max, value + step));
           }}
-          className="border border-border bg-surface-2 text-title-sm"
+          className="bg-surface-3 shadow-card"
         >
-          <span aria-hidden="true">+</span>
+          <Icon name="plus" size={20} />
         </IconButton>
       </div>
     </div>

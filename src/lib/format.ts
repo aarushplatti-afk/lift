@@ -104,6 +104,19 @@ export function formatVolume(kg: number, unit: Unit): string {
   return `${Math.round(toDisplay(kg, unit)).toLocaleString('en-US')} ${unit}`;
 }
 
+export function formatVolumeCompact(kg: number, unit: Unit): string {
+  const v = Math.round(toDisplay(kg, unit));
+  if (v < 10000) return v.toLocaleString('en-US');
+  return `${(v / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+}
+
+export function greetingFor(hour: number): string {
+  if (hour < 5) return 'Late night';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
 export function formatSetDetail(set: WorkoutSet, type: ExerciseType, unit: Unit): string {
   if (type === 'duration') return formatDurationInput(set.durationSec ?? 0);
   if (type === 'bodyweight_reps') return `${set.reps ?? 0} reps`;

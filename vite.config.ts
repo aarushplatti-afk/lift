@@ -11,9 +11,7 @@ const pkg = JSON.parse(readFileSync(path.resolve(import.meta.dirname, 'package.j
 export default defineConfig({
   base: '/lift/',
   define: {
-    'import.meta.env.VITE_APP_VERSION': JSON.stringify(
-      process.env.VITE_APP_VERSION ?? pkg.version,
-    ),
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(process.env.VITE_APP_VERSION ?? pkg.version),
   },
   build: { chunkSizeWarningLimit: 900 },
   plugins: [
@@ -29,8 +27,8 @@ export default defineConfig({
         scope: '/lift/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#0B0B0F',
-        background_color: '#0B0B0F',
+        theme_color: '#08080A',
+        background_color: '#08080A',
         icons: [
           { src: 'icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -43,7 +41,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
         navigateFallback: '/lift/index.html',
       },
       devOptions: { enabled: false },

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { FIELD_BASE, fieldBorder } from './fieldStyles';
 import type { TextareaHTMLAttributes } from 'react';
 
 interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'id'> {
@@ -18,9 +19,7 @@ export function TextArea({ label, error, className = '', ...rest }: TextAreaProp
         id={id}
         aria-invalid={error !== undefined}
         aria-describedby={error !== undefined ? errorId : undefined}
-        className={`min-h-[96px] rounded-control border bg-surface-2 px-3 py-2 text-[max(16px,1rem)] text-primary placeholder:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
-          error !== undefined ? 'border-danger' : 'border-border'
-        } ${className}`}
+        className={`${FIELD_BASE} min-h-[96px] px-3 py-2 ${fieldBorder(error !== undefined)} ${className}`}
         {...rest}
       />
       <div className="flex justify-between gap-2">

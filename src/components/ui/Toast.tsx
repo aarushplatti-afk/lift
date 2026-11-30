@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Icon } from './Icon';
 import { useToastStore } from './toastStore';
 
 export function ToastHost() {
@@ -19,7 +20,7 @@ export function ToastHost() {
     <div className="pointer-events-none fixed inset-x-0 bottom-[calc(72px+env(safe-area-inset-bottom))] z-40 flex justify-center px-4">
       <div
         role="status"
-        className="pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-card border border-border bg-surface-2 py-1 pl-4 pr-1 text-body-sm shadow-lg"
+        className="pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-2xl bg-surface-2/85 py-1 pl-4 pr-1 text-body-sm shadow-raised ring-1 ring-border/70 backdrop-blur-xl motion-safe:animate-toast-in"
       >
         <span className="flex-1">{toast.message}</span>
         {toast.actionLabel && toast.onAction ? (
@@ -40,18 +41,7 @@ export function ToastHost() {
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-secondary"
           onClick={dismiss}
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <Icon name="close" size={20} />
         </button>
       </div>
     </div>

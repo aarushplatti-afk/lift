@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '../ui/Icon';
 import { NumberInput } from '../ui/NumberInput';
 import { formatWeight } from '../../lib/format';
 import { fromDisplayInput } from '../../lib/units';
@@ -57,24 +58,6 @@ function parseReps(raw: string): number | undefined {
   return /^\d+$/.test(raw) ? Number(raw) : undefined;
 }
 
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 12.5l4.5 4.5L19 7" />
-    </svg>
-  );
-}
-
 export function SetRow(props: SetRowProps) {
   const { set, index, type, unit, onChange, onBadge, badge } = props;
   const template = props.mode === 'template';
@@ -83,6 +66,7 @@ export function SetRow(props: SetRowProps) {
   const repsRef = useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
   const [shaking, setShaking] = useState(false);
+  const [popping, setPopping] = useState(false);
   const [invalidField, setInvalidField] = useState<InvalidField | null>(null);
   const [message, setMessage] = useState('');
   const shakeTimer = useRef<number>();
@@ -119,6 +103,7 @@ export function SetRow(props: SetRowProps) {
     const result = props.onToggle();
     if (result.ok) {
       setInvalidField(null);
+      setPopping(result.completed);
       return;
     }
     setInvalidField(result.field);
@@ -144,7 +129,7 @@ export function SetRow(props: SetRowProps) {
     <div
       role="group"
       aria-label={`Set ${n}`}
-      className={`rounded-control px-1 ${done ? 'bg-accent-tint' : ''} ${
+      className={`rounded-control px-1 transition-colors motion-safe:duration-base ${done ? 'bg-accent-tint' : ''} ${
         shaking
           ? 'motion-safe:animate-shake motion-reduce:outline motion-reduce:outline-2 motion-reduce:outline-danger'
           : ''
@@ -157,7 +142,7 @@ export function SetRow(props: SetRowProps) {
           onClick={onBadge}
           className="-mx-1.5 flex h-11 w-11 shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-2 text-body-sm font-semibold tabular-nums text-primary">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-3 text-body-sm font-semibold tabular-nums text-primary">
             {badge}
           </span>
         </button>
@@ -237,11 +222,15 @@ export function SetRow(props: SetRowProps) {
             className={`${SET_COL.check} flex h-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`}
           >
             <span
-              className={`flex h-10 w-10 items-center justify-center rounded-full border-2 ${
-                done ? 'border-accent bg-accent text-on-accent' : 'border-border text-secondary'
+              className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors motion-safe:duration-fast ${
+                done
+                  ? `border-transparent bg-gradient-accent text-on-accent shadow-glow-sm ${
+                      popping ? 'motion-safe:animate-pop' : ''
+                    }`
+                  : 'border-secondary/50 bg-surface-2 text-secondary'
               }`}
             >
-              <CheckIcon />
+              <Icon name="check" size={20} strokeWidth={3} />
             </span>
           </button>
         )}

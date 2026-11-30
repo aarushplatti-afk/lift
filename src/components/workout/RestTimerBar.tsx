@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Icon } from '../ui/Icon';
 import { useNow } from '../../hooks/useNow';
 import { formatDurationInput } from '../../lib/duration';
 import { remainingMs, useRestTimerStore } from '../../store/restTimer';
 
 const BAR_BTN =
-  'inline-flex min-h-tap min-w-tap items-center justify-center rounded-control border border-border bg-surface-2 px-3 text-body-sm font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+  'inline-flex min-h-tap min-w-tap items-center justify-center rounded-control bg-surface-3 px-3 text-body-sm font-semibold text-primary transition-[transform,opacity] duration-fast motion-safe:active:scale-[0.97] active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
 
 export function RestTimerBar() {
   const phase = useRestTimerStore((s) => s.phase);
@@ -53,19 +54,22 @@ function RestTimerPanel({ phase }: { phase: 'running' | 'done' }) {
   return (
     <div
       data-testid="rest-timer-bar"
-      className={`pl-safe pr-safe pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface shadow-lg motion-safe:transition-transform motion-safe:duration-200 ${
+      className={`pl-safe pr-safe pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-surface/85 shadow-raised backdrop-blur-xl motion-safe:transition-transform motion-safe:duration-slow motion-safe:ease-out ${
         entered ? 'translate-y-0' : 'motion-safe:translate-y-full'
       }`}
     >
       <div className="flex h-16 items-center gap-2 px-4">
         {phase === 'done' ? (
-          <span className="flex-1 text-body font-semibold text-primary">Rest complete</span>
+          <span className="flex flex-1 items-center gap-2 text-body font-semibold text-primary">
+            <Icon name="check" size={20} strokeWidth={2.5} className="text-success" />
+            Rest complete
+          </span>
         ) : (
           <>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex items-baseline gap-2">
                 <span className="text-body-sm text-secondary">Rest</span>
-                <span className="text-title-sm font-semibold tabular-nums text-primary">
+                <span className="font-display text-title font-bold leading-none tabular-nums text-primary">
                   {formatDurationInput(remainingSec)}
                 </span>
               </div>
@@ -75,10 +79,10 @@ function RestTimerPanel({ phase }: { phase: 'running' | 'done' }) {
                 aria-valuemin={0}
                 aria-valuemax={durationSec}
                 aria-valuenow={remainingSec}
-                className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2"
+                className="h-2 w-full overflow-hidden rounded-full bg-surface-3"
               >
                 <div
-                  className="h-full bg-accent"
+                  className="h-full rounded-full bg-gradient-accent shadow-glow-sm motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-linear"
                   style={{ width: `${String(Math.round(fraction * 100))}%` }}
                 />
               </div>
