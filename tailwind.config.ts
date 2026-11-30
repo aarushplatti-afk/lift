@@ -16,9 +16,7 @@ export default {
         primary: token('text-primary'),
         secondary: token('text-secondary'),
         accent: token('accent'),
-        'accent-2': token('accent-2'),
-        glow: token('glow'),
-        'accent-tint': 'rgb(var(--color-accent) / 0.15)',
+        'accent-tint': 'rgb(var(--color-accent) / 0.12)',
         'on-accent': token('on-accent'),
         success: token('success'),
         danger: token('danger'),
@@ -54,13 +52,13 @@ export default {
         'gradient-surface':
           'linear-gradient(180deg, rgb(var(--color-surface-2)) 0%, rgb(var(--color-surface)) 100%)',
         'gradient-glow':
-          'radial-gradient(60% 100% at 50% 0%, rgb(var(--color-glow) / 0.3) 0%, transparent 70%)',
+          'radial-gradient(60% 100% at 50% 0%, rgb(var(--color-glow) / 0.22) 0%, transparent 70%)',
         'gradient-hero':
           'radial-gradient(120% 140% at 0% 0%, rgb(var(--color-glow) / 0.28) 0%, transparent 60%)',
       },
       transitionDuration: { fast: '150ms', base: '200ms', slow: '250ms' },
       transitionTimingFunction: {
-        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'out-expo': 'cubic-bezier(0.22, 1, 0.36, 1)',
         spring: 'cubic-bezier(0.34, 1.4, 0.64, 1)',
       },
       fontSize: {

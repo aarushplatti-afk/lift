@@ -43,7 +43,7 @@ export function SegmentedControl<T extends string>({
       {selectedIndex >= 0 && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-1 left-1 rounded-[10px] bg-gradient-accent shadow-glow-sm motion-safe:transition-transform motion-safe:duration-base motion-safe:ease-out"
+          className="absolute inset-y-1 left-1 rounded-[10px] bg-gradient-accent shadow-glow-sm motion-safe:transition-transform motion-safe:duration-base motion-safe:ease-out-expo"
           style={{
             width: `calc((100% - 0.5rem) / ${String(options.length)})`,
             transform: `translateX(${String(selectedIndex * 100)}%)`,

@@ -24,7 +24,7 @@ export function Stepper({ label, value, min, max, step, format, onChange }: Step
           }}
           className="bg-surface-3 shadow-card"
         >
-          <span aria-hidden="true">−</span>
+          <Icon name="minus" size={20} />
         </IconButton>
         <span
           aria-live="polite"

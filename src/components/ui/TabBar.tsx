@@ -36,11 +36,17 @@ export function TabBar() {
               {({ isActive }) => (
                 <>
                   <span
-                    className={`flex h-8 w-14 items-center justify-center rounded-full transition-[background-color,box-shadow] motion-safe:duration-base ${
+                    className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-colors motion-safe:duration-base ${
                       isActive ? 'bg-accent-tint shadow-glow-sm' : ''
                     }`}
                   >
                     <Icon name={tab.icon} strokeWidth={isActive ? 2.25 : 1.75} />
+                    {isActive ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent"
+                      />
+                    ) : null}
                   </span>
                   <span>{tab.label}</span>
                 </>

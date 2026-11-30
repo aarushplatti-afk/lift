@@ -287,7 +287,7 @@ describe('Finish flow', () => {
     );
     expect(await screen.findByText('Personal records')).toBeInTheDocument();
     expect(screen.getByText('Sets').parentElement).toHaveTextContent('1');
-    expect(screen.getByText('Total volume').parentElement).toHaveTextContent('675 lb');
+    expect(screen.getByText('Total volume').parentElement).toHaveTextContent(/^675Total volumelb$/);
   });
 
   it('Cancel keeps the workout open', async () => {
@@ -375,7 +375,7 @@ describe('Finish flow', () => {
     expect(await screen.findByText('Personal records')).toBeInTheDocument();
     expect(screen.getByText('Bench Press · 135 lb × 5')).toBeInTheDocument();
     expect(screen.getByText('Duration').parentElement).toHaveTextContent('<1m');
-    expect(screen.getByText('Total volume').parentElement).toHaveTextContent('675 lb');
+    expect(screen.getByText('Total volume').parentElement).toHaveTextContent(/^675Total volumelb$/);
     expect(screen.getByText('Sets').parentElement).toHaveTextContent('1');
     const saved = (await db.workouts.toArray()).find(
       (w) => w.status === 'completed' && w.id !== 'prior',

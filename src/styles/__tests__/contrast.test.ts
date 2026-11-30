@@ -33,6 +33,27 @@ function ratio(a: Rgb, b: Rgb): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+const tailwindConfig = readFileSync(
+  join(import.meta.dirname, '..', '..', '..', 'tailwind.config.ts'),
+  'utf8',
+);
+
+function configAlpha(pattern: RegExp): number {
+  const match = pattern.exec(tailwindConfig);
+  if (!match?.[1]) throw new Error(`alpha not found for ${String(pattern)}`);
+  return Number(match[1]);
+}
+
+function blend(fg: Rgb, bg: Rgb, alpha: number): Rgb {
+  return [0, 1, 2].map((i) =>
+    Math.round((fg[i] as number) * alpha + (bg[i] as number) * (1 - alpha)),
+  ) as Rgb;
+}
+
+const AUTH_GLOW_ALPHA = configAlpha(/'gradient-glow':\s*'[^']*color-glow\) \/ ([\d.]+)\)/);
+const HERO_GLOW_ALPHA = configAlpha(/'gradient-hero':\s*'[^']*color-glow\) \/ ([\d.]+)\)/);
+const TINT_ALPHA = configAlpha(/'accent-tint':\s*'rgb\(var\(--color-accent\) \/ ([\d.]+)\)'/);
+
 const dark = parse(block(':root'));
 const light = { ...dark, ...parse(block(':root:not(.dark)')) };
 
@@ -50,7 +71,7 @@ const SURFACES = ['bg', 'surface', 'surface-2', 'surface-3'];
 describe.each([
   ['dark', dark],
   ['light', light],
-])('%s theme contrast', (_name, theme) => {
+])('%s theme contrast', (name, theme) => {
   for (const token of TEXT_TOKENS) {
     for (const surface of SURFACES) {
       it(`${token} on ${surface} is at least 4.5:1`, () => {
@@ -80,7 +101,7 @@ describe.each([
 
   it('surfaces step in elevation order', () => {
     const lum = (key: string): number => luminance(theme[key] as Rgb);
-    if (theme['bg'] === dark['bg']) {
+    if (name === 'dark') {
       expect(lum('bg')).toBeLessThan(lum('surface'));
       expect(lum('surface')).toBeLessThan(lum('surface-2'));
       expect(lum('surface-2')).toBeLessThan(lum('surface-3'));
@@ -90,6 +111,27 @@ describe.each([
       expect(lum('surface-2')).toBeGreaterThan(lum('surface-3'));
     }
   });
+
+  for (const text of ['text-primary', 'text-secondary']) {
+    it(`${text} over the hero glow on surface is at least 4.5:1`, () => {
+      const bg = blend(theme['glow'] as Rgb, theme['surface'] as Rgb, HERO_GLOW_ALPHA);
+      expect(ratio(theme[text] as Rgb, bg)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it(`${text} over the auth glow on bg is at least 4.5:1`, () => {
+      const bg = blend(theme['glow'] as Rgb, theme['bg'] as Rgb, AUTH_GLOW_ALPHA);
+      expect(ratio(theme[text] as Rgb, bg)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
+  for (const text of ['text-primary', 'accent']) {
+    for (const surface of ['surface', 'surface-2']) {
+      it(`${text} over accent-tint on ${surface} is at least 4.5:1`, () => {
+        const bg = blend(theme['accent'] as Rgb, theme[surface] as Rgb, TINT_ALPHA);
+        expect(ratio(theme[text] as Rgb, bg)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
 
   it('pr-gold stays distinct from accent', () => {
     expect(theme['pr-gold']).not.toEqual(theme['accent']);

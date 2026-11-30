@@ -10,7 +10,7 @@ import { Header } from '../../components/ui/Header';
 import { getWorkout } from '../../db/repos/workouts';
 import { useLiveQuery } from '../../hooks/useLiveQuery';
 import { completedSetCount, workoutVolume } from '../../lib/calc/volume';
-import { formatDurationShort, formatSetDetail, formatWeight } from '../../lib/format';
+import { formatDurationShort, formatSetDetail, formatVolumeCompact } from '../../lib/format';
 import { useSettingsStore } from '../../store/settings';
 import type { Exercise, Unit, WorkoutExercise } from '../../types/domain';
 import { toExerciseTypes, useExerciseMap } from './useExerciseMap';
@@ -69,7 +69,7 @@ export function Summary() {
 
   const types = toExerciseTypes(exerciseMap);
   const duration = formatDurationShort((workout.endedAt ?? workout.startedAt) - workout.startedAt);
-  const volume = formatWeight(workoutVolume(workout, types), unit, { withUnit: true });
+  const volume = formatVolumeCompact(workoutVolume(workout, types), unit);
   const prs = prRows(workout.exercises, exerciseMap, unit);
 
   return (
@@ -82,7 +82,7 @@ export function Summary() {
           </p>
           <div className="flex gap-2">
             <StatTile label="Duration" value={duration} icon="timer" />
-            <StatTile label="Total volume" value={volume} icon="bolt" />
+            <StatTile label="Total volume" value={volume} detail={unit} icon="bolt" />
             <StatTile
               label="Sets"
               value={String(completedSetCount(workout, types))}

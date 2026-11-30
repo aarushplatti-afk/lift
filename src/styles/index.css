@@ -17,15 +17,9 @@
 
   html,
   body {
+    @apply font-sans;
     background-color: rgb(var(--color-bg));
     color: rgb(var(--color-text-primary));
-    font-family:
-      'Inter Variable',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      sans-serif;
     font-variant-numeric: tabular-nums;
     overscroll-behavior: none;
     touch-action: manipulation;

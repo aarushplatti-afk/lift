@@ -54,7 +54,7 @@ function RestTimerPanel({ phase }: { phase: 'running' | 'done' }) {
   return (
     <div
       data-testid="rest-timer-bar"
-      className={`pl-safe pr-safe pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-surface/85 shadow-raised backdrop-blur-xl motion-safe:transition-transform motion-safe:duration-slow motion-safe:ease-out ${
+      className={`pl-safe pr-safe pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-surface/85 shadow-raised backdrop-blur-xl motion-safe:transition-transform motion-safe:duration-slow motion-safe:ease-out-expo ${
         entered ? 'translate-y-0' : 'motion-safe:translate-y-full'
       }`}
     >

@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Icon } from '../../components/ui/Icon';
 import { StatTile } from '../../components/ui/StatTile';
 import { listCompletedWorkouts } from '../../db/repos/workouts';
 import { useLiveQuery } from '../../hooks/useLiveQuery';
+import { useNow } from '../../hooks/useNow';
 import { weekSummary } from '../../lib/calc/week';
 import { formatVolumeCompact } from '../../lib/format';
 import { useSettingsStore } from '../../store/settings';
@@ -24,7 +25,7 @@ export function WeekStrip() {
   const unit = useSettingsStore((s) => s.settings.unit);
   const workouts = useLiveQuery<Workout[] | null>(() => listCompletedWorkouts(), [], null);
   const map = useExerciseMap();
-  const [now] = useState(() => Date.now());
+  const now = useNow(60_000);
   const summary = useMemo(
     () => (workouts && map ? weekSummary(workouts, toExerciseTypes(map), now) : null),
     [workouts, map, now],

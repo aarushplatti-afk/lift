@@ -37,7 +37,7 @@ export function Header({ title, left, right }: HeaderProps) {
       <div className="flex min-h-[60px] items-center gap-2 px-2">
         {large ? (
           <h1
-            className={`min-w-0 flex-1 origin-left truncate pl-2 font-display text-display font-bold uppercase leading-none tracking-wide motion-safe:transition-transform motion-safe:duration-base motion-safe:ease-out ${
+            className={`min-w-0 flex-1 origin-left truncate pl-2 font-display text-display font-bold uppercase leading-none tracking-wide motion-safe:transition-transform motion-safe:duration-base motion-safe:ease-out-expo ${
               collapsed ? 'scale-[0.72]' : ''
             }`}
           >

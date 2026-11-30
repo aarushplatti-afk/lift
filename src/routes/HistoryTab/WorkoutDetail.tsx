@@ -18,7 +18,7 @@ import { setBadgeLabels } from '../../lib/calc/previous';
 import {
   formatDurationShort,
   formatSetDetail,
-  formatWeight,
+  formatVolumeCompact,
   formatWorkoutDateTime,
 } from '../../lib/format';
 import { newId } from '../../lib/ids';
@@ -124,7 +124,7 @@ export function WorkoutDetail() {
   const types = toExerciseTypes(exerciseMap);
   const stats = workoutStats(workout, types);
   const duration = stats.durationMs === undefined ? '—' : formatDurationShort(stats.durationMs);
-  const volume = formatWeight(stats.volumeKg, unit, { withUnit: true });
+  const volume = formatVolumeCompact(stats.volumeKg, unit);
   const blocks = [...workout.exercises].sort((a, b) => a.order - b.order);
 
   const handleRepeat = async () => {
@@ -178,7 +178,7 @@ export function WorkoutDetail() {
           </p>
           <div className="flex gap-2">
             <StatTile label="Duration" value={duration} icon="timer" />
-            <StatTile label="Total volume" value={volume} icon="bolt" />
+            <StatTile label="Total volume" value={volume} detail={unit} icon="bolt" />
             <StatTile label="Sets" value={String(stats.setCount)} icon="dumbbell" />
           </div>
         </Card>
