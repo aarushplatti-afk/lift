@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/ui/Button';
+import { Icon } from '../../components/ui/Icon';
 import { Card } from '../../components/ui/Card';
 import { useToastStore } from '../../components/ui/toastStore';
 import {
@@ -60,7 +61,15 @@ export function BackupNudgeCard() {
   return (
     <Card className="flex flex-col gap-3 p-4">
       <section aria-label="Backup reminder" className="flex flex-col gap-3">
-        <p className="text-body">It’s been 30 days since your last backup.</p>
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-accent-tint text-accent"
+          >
+            <Icon name="database" size={22} />
+          </span>
+          <p className="text-body">It’s been 30 days since your last backup.</p>
+        </div>
         <div className="flex gap-2">
           <Button
             disabled={exporting}

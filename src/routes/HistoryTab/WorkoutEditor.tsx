@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
 import { Dialog } from '../../components/ui/Dialog';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Header } from '../../components/ui/Header';
@@ -254,88 +255,90 @@ export function WorkoutEditor() {
         }
       />
       <main className="flex flex-col gap-3 px-4 pb-6 pt-3">
-        <TextInput
-          label="Workout name"
-          maxLength={NAME_MAX}
-          value={draft.name}
-          error={nameError}
-          onChange={(e) => {
-            if (error?.field === 'name') setError(null);
-            useWorkoutEditStore.getState().setName(e.target.value);
-          }}
-        />
-        <div className="flex flex-col gap-1">
-          <div className="grid grid-cols-2 gap-3">
-            <TextInput
-              label="Date"
-              type="date"
-              value={shown.date}
-              aria-invalid={dateError !== undefined}
-              onChange={(e) => {
-                changeDateTime(e.target.value, shown.time);
-              }}
-            />
-            <TextInput
-              label="Start time"
-              type="time"
-              value={shown.time}
-              aria-invalid={dateError !== undefined}
-              onChange={(e) => {
-                changeDateTime(shown.date, e.target.value);
-              }}
-            />
+        <Card className="flex flex-col gap-3">
+          <TextInput
+            label="Workout name"
+            maxLength={NAME_MAX}
+            value={draft.name}
+            error={nameError}
+            onChange={(e) => {
+              if (error?.field === 'name') setError(null);
+              useWorkoutEditStore.getState().setName(e.target.value);
+            }}
+          />
+          <div className="flex flex-col gap-1">
+            <div className="grid grid-cols-2 gap-3">
+              <TextInput
+                label="Date"
+                type="date"
+                value={shown.date}
+                aria-invalid={dateError !== undefined}
+                onChange={(e) => {
+                  changeDateTime(e.target.value, shown.time);
+                }}
+              />
+              <TextInput
+                label="Start time"
+                type="time"
+                value={shown.time}
+                aria-invalid={dateError !== undefined}
+                onChange={(e) => {
+                  changeDateTime(shown.date, e.target.value);
+                }}
+              />
+            </div>
+            {dateError !== undefined && (
+              <p role="alert" className="text-body-sm text-danger">
+                {dateError}
+              </p>
+            )}
           </div>
-          {dateError !== undefined && (
-            <p role="alert" className="text-body-sm text-danger">
-              {dateError}
-            </p>
-          )}
-        </div>
-        <fieldset className="flex flex-col gap-1">
-          <legend className="mb-1 text-body-sm font-medium text-secondary">Duration</legend>
-          <div className="flex items-center gap-2">
-            <NumberInput
-              mode="integer"
-              aria-label="Duration hours"
-              value={parts.hours}
-              format={formatWhole}
-              parse={parseHours}
-              maxLength={3}
-              invalid={durationError !== undefined}
-              className="w-16"
-              onCommit={(v) => {
-                changeDuration(v ?? 0, parts.minutes);
-              }}
-            />
-            <span className="text-body-sm text-secondary">h</span>
-            <NumberInput
-              mode="integer"
-              aria-label="Duration minutes"
-              value={parts.minutes}
-              format={formatWhole}
-              parse={parseMinutes}
-              maxLength={2}
-              invalid={durationError !== undefined}
-              className="w-16"
-              onCommit={(v) => {
-                changeDuration(parts.hours, v ?? 0);
-              }}
-            />
-            <span className="text-body-sm text-secondary">m</span>
-          </div>
-          {durationError !== undefined && (
-            <p role="alert" className="text-body-sm text-danger">
-              {durationError}
-            </p>
-          )}
-        </fieldset>
-        <TextArea
-          label="Workout notes"
-          value={draft.notes ?? ''}
-          onChange={(e) => {
-            useWorkoutEditStore.getState().setNotes(e.target.value);
-          }}
-        />
+          <fieldset className="flex flex-col gap-1">
+            <legend className="mb-1 text-body-sm font-medium text-secondary">Duration</legend>
+            <div className="flex items-center gap-2">
+              <NumberInput
+                mode="integer"
+                aria-label="Duration hours"
+                value={parts.hours}
+                format={formatWhole}
+                parse={parseHours}
+                maxLength={3}
+                invalid={durationError !== undefined}
+                className="w-16"
+                onCommit={(v) => {
+                  changeDuration(v ?? 0, parts.minutes);
+                }}
+              />
+              <span className="text-body-sm text-secondary">h</span>
+              <NumberInput
+                mode="integer"
+                aria-label="Duration minutes"
+                value={parts.minutes}
+                format={formatWhole}
+                parse={parseMinutes}
+                maxLength={2}
+                invalid={durationError !== undefined}
+                className="w-16"
+                onCommit={(v) => {
+                  changeDuration(parts.hours, v ?? 0);
+                }}
+              />
+              <span className="text-body-sm text-secondary">m</span>
+            </div>
+            {durationError !== undefined && (
+              <p role="alert" className="text-body-sm text-danger">
+                {durationError}
+              </p>
+            )}
+          </fieldset>
+          <TextArea
+            label="Workout notes"
+            value={draft.notes ?? ''}
+            onChange={(e) => {
+              useWorkoutEditStore.getState().setNotes(e.target.value);
+            }}
+          />
+        </Card>
         {exerciseMap !== null &&
           draft.exercises.map((we, i) => (
             <ExerciseCard

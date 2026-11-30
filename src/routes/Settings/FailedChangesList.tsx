@@ -71,7 +71,7 @@ export function FailedChangesList() {
         {changes.map((c) => (
           <li
             key={`${c.table}:${c.recordId}`}
-            className="flex flex-col gap-2 rounded-control border border-border p-3"
+            className="flex flex-col gap-2 rounded-control bg-surface-2 p-3 ring-1 ring-border/60"
           >
             <p className="text-body font-medium break-words">{labelOf(c)}</p>
             <p className="text-body-sm text-danger break-words">

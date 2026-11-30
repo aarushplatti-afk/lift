@@ -36,7 +36,7 @@ export function SyncIndicator() {
       onClick={() => {
         navigate('/settings');
       }}
-      className="inline-flex min-h-tap min-w-tap items-center justify-center gap-1.5 rounded-control px-2 text-caption text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      className="inline-flex min-h-tap min-w-tap items-center justify-center gap-1.5 rounded-full px-2 text-caption text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     >
       <span
         aria-hidden="true"

@@ -58,7 +58,7 @@ export function AccountSyncSection() {
 
   return (
     <>
-      <Section title="Account & Sync">
+      <Section title="Account & Sync" icon="cloud">
         <StaleSyncBanner />
         <Row label="Signed in as" value={identity?.email ?? '—'} />
         <Row label="Status" value={STATUS_TEXT[status.state]} />

@@ -24,10 +24,16 @@ const TREND_COLOR: Record<Trend, string> = {
 
 export function StatTile({ label, value, detail, icon, trend }: StatTileProps) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-card bg-surface px-2 py-3 shadow-card ring-1 ring-border/50">
+    <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-card bg-surface px-2 py-3 shadow-card ring-1 ring-border/50">
       {icon ? <Icon name={icon} size={20} className="text-accent" /> : null}
       <span className="flex items-center gap-1">
-        <span className="font-display text-stat font-bold leading-none tabular-nums">{value}</span>
+        <span
+          className={`whitespace-nowrap font-display font-bold leading-none tabular-nums ${
+            value.length > 6 ? 'text-[1.375rem]' : 'text-stat'
+          }`}
+        >
+          {value}
+        </span>
         {trend ? (
           <span className={TREND_COLOR[trend]}>
             <Icon
@@ -40,7 +46,7 @@ export function StatTile({ label, value, detail, icon, trend }: StatTileProps) {
           </span>
         ) : null}
       </span>
-      <span className="text-caption font-medium uppercase tracking-wider text-secondary">
+      <span className="text-center text-caption font-medium uppercase tracking-wider text-secondary">
         {label}
       </span>
       {detail ? <span className="text-caption text-secondary tabular-nums">{detail}</span> : null}

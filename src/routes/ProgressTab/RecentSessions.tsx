@@ -32,16 +32,20 @@ export function RecentSessions({ sessions, type, unit, now }: RecentSessionsProp
   if (rows.length === 0) return null;
   return (
     <section aria-labelledby="recent-sessions-heading" className="flex flex-col gap-2">
-      <h2 id="recent-sessions-heading" className="text-title-sm font-semibold">
+      <h2
+        id="recent-sessions-heading"
+        className="px-1 font-display text-title font-bold uppercase leading-none tracking-wide"
+      >
         Recent sessions
       </h2>
-      <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+      <ul className="divide-y divide-border/60 overflow-hidden rounded-card bg-surface shadow-card ring-1 ring-border/50">
         {rows.map(({ session, detail }) => (
           <li key={session.workoutId}>
             <ListRow
               to={`/history/${session.workoutId}`}
               title={`${formatWorkoutDate(session.startedAt, now)} · ${session.workoutName}`}
               subtitle={detail}
+              icon="clock"
             />
           </li>
         ))}

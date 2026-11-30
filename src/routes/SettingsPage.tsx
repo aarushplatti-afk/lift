@@ -57,7 +57,7 @@ export function SettingsPage() {
       />
       <div className="pl-safe pr-safe">
         <div className="pb-safe flex flex-col gap-6 p-4">
-          <Section title="Units">
+          <Section title="Units" icon="scale">
             <SegmentedControl
               label="Weight unit"
               options={UNIT_OPTIONS}
@@ -71,7 +71,7 @@ export function SettingsPage() {
             </p>
           </Section>
 
-          <Section title="Appearance">
+          <Section title="Appearance" icon="sun">
             <SegmentedControl
               label="Theme"
               options={THEME_OPTIONS}
@@ -82,7 +82,7 @@ export function SettingsPage() {
             />
           </Section>
 
-          <Section title="Workout">
+          <Section title="Workout" icon="dumbbell">
             <Stepper
               label="Default rest time"
               value={settings.defaultRestSeconds}
@@ -133,7 +133,7 @@ export function SettingsPage() {
             />
           </Section>
 
-          <Section title="Bodyweight">
+          <Section title="Bodyweight" icon="trend">
             <GoalWeightField
               goalKg={settings.bodyweightGoalKg}
               unit={settings.unit}

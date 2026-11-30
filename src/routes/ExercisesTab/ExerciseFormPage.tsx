@@ -1,3 +1,4 @@
+import { Card } from '../../components/ui/Card';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ExerciseForm } from '../../components/exercises/ExerciseForm';
 import { Button } from '../../components/ui/Button';
@@ -119,19 +120,21 @@ export function ExerciseFormPage() {
     <>
       {header(true)}
       <div className="p-4">
-        <ExerciseForm
-          key={exercise?.id ?? 'new'}
-          formId={FORM_ID}
-          showSubmit={false}
-          initial={initial}
-          locked={{ name: seeded, type: seeded || typeLocked }}
-          lockReason={seeded ? LOCK_SEEDED : LOCK_USED}
-          submitLabel="Save"
-          excludeId={exercise?.id}
-          archived={exercise?.archived === true}
-          onSubmit={onSubmit}
-          onCancel={cancel}
-        />
+        <Card>
+          <ExerciseForm
+            key={exercise?.id ?? 'new'}
+            formId={FORM_ID}
+            showSubmit={false}
+            initial={initial}
+            locked={{ name: seeded, type: seeded || typeLocked }}
+            lockReason={seeded ? LOCK_SEEDED : LOCK_USED}
+            submitLabel="Save"
+            excludeId={exercise?.id}
+            archived={exercise?.archived === true}
+            onSubmit={onSubmit}
+            onCancel={cancel}
+          />
+        </Card>
       </div>
     </>
   );

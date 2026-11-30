@@ -4,6 +4,7 @@ import { ExerciseFilterBar } from '../../components/exercises/ExerciseFilterBar'
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Header } from '../../components/ui/Header';
 import { ListRow } from '../../components/ui/ListRow';
+import { Toggle } from '../../components/ui/Toggle';
 import { listExercises } from '../../db/repos/exercises';
 import { useLiveQuery } from '../../hooks/useLiveQuery';
 import { EQUIPMENT, MUSCLE_GROUPS, groupByInitial } from '../../lib/exercises';
@@ -26,9 +27,10 @@ function ExerciseRow({ ex }: { ex: Exercise }) {
         title={ex.name}
         subtitle={subtitleOf(ex)}
         dimmed={ex.archived}
+        icon="dumbbell"
         trailing={
           ex.archived ? (
-            <span className="rounded-control border border-border px-2 py-0.5 text-caption font-semibold">
+            <span className="rounded-full bg-surface-3 px-2 py-0.5 text-caption font-semibold">
               Archived
             </span>
           ) : undefined
@@ -72,7 +74,10 @@ export function ExerciseList() {
         description="Try a different search or filter."
         action={
           trimmed !== '' ? (
-            <Link to={newHref} className={`${LINK_BTN} bg-accent text-on-accent`}>
+            <Link
+              to={newHref}
+              className={`${LINK_BTN} bg-gradient-accent text-on-accent shadow-glow`}
+            >
               Create “{trimmed}”
             </Link>
           ) : undefined
@@ -83,7 +88,10 @@ export function ExerciseList() {
         title="No exercises yet"
         description="Create your first exercise."
         action={
-          <Link to={newHref} className={`${LINK_BTN} bg-accent text-on-accent`}>
+          <Link
+            to={newHref}
+            className={`${LINK_BTN} bg-gradient-accent text-on-accent shadow-glow`}
+          >
             New exercise
           </Link>
         }
@@ -91,7 +99,7 @@ export function ExerciseList() {
     );
   } else if (trimmed !== '') {
     body = (
-      <ul className="divide-y divide-border">
+      <ul className="mx-4 divide-y divide-border/60 overflow-hidden rounded-card bg-surface shadow-card ring-1 ring-border/50">
         {exercises.map((ex) => (
           <ExerciseRow key={ex.id} ex={ex} />
         ))}
@@ -99,13 +107,13 @@ export function ExerciseList() {
     );
   } else {
     body = (
-      <div>
+      <div className="flex flex-col gap-3 px-4 pb-4">
         {groupByInitial(exercises).map((group) => (
           <section key={group.letter} aria-label={`Exercises ${group.letter}`}>
-            <h2 className="sticky top-[calc(52px+env(safe-area-inset-top))] z-[5] bg-bg px-4 py-1 text-caption font-semibold text-secondary">
+            <h2 className="px-1 pb-1 font-display text-title font-bold leading-none tracking-wide text-secondary">
               {group.letter}
             </h2>
-            <ul className="divide-y divide-border">
+            <ul className="divide-y divide-border/60 overflow-hidden rounded-card bg-surface shadow-card ring-1 ring-border/50">
               {group.items.map((ex) => (
                 <ExerciseRow key={ex.id} ex={ex} />
               ))}
@@ -128,27 +136,7 @@ export function ExerciseList() {
       />
       <div className="flex flex-col gap-2 px-4 py-3">
         <ExerciseFilterBar query={query} onQuery={setQuery} muscle={muscle} onMuscle={setMuscle} />
-        <button
-          type="button"
-          role="switch"
-          aria-checked={showArchived}
-          onClick={() => {
-            setShowArchived((v) => !v);
-          }}
-          className="flex min-h-tap items-center justify-between gap-3 text-body focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-        >
-          <span>Show archived</span>
-          <span
-            aria-hidden="true"
-            className={`flex h-7 w-12 items-center rounded-full border px-0.5 ${
-              showArchived
-                ? 'justify-end border-accent bg-accent'
-                : 'justify-start border-border bg-surface-2'
-            }`}
-          >
-            <span className="h-5 w-5 rounded-full bg-surface" />
-          </span>
-        </button>
+        <Toggle label="Show archived" checked={showArchived} onChange={setShowArchived} />
       </div>
       {body}
     </>

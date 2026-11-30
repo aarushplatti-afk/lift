@@ -48,8 +48,25 @@
           "order": 0,
           "notes": "Felt strong",
           "sets": [
-            { "id": "s-1", "order": 0, "type": "warmup", "weightKg": 60, "reps": 10, "completed": true, "completedAt": 1763100100000 },
-            { "id": "s-2", "order": 1, "type": "normal", "weightKg": 100, "reps": 5, "completed": true, "completedAt": 1763100400000, "isPR": true }
+            {
+              "id": "s-1",
+              "order": 0,
+              "type": "warmup",
+              "weightKg": 60,
+              "reps": 10,
+              "completed": true,
+              "completedAt": 1763100100000
+            },
+            {
+              "id": "s-2",
+              "order": 1,
+              "type": "normal",
+              "weightKg": 100,
+              "reps": 5,
+              "completed": true,
+              "completedAt": 1763100400000,
+              "isPR": true
+            }
           ]
         }
       ],

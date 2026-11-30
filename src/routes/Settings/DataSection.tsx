@@ -110,7 +110,7 @@ export function DataSection() {
   };
 
   return (
-    <Section title="Data">
+    <Section title="Data" icon="database">
       <div className="flex flex-col gap-1">
         <Button
           variant="secondary"

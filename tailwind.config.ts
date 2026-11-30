@@ -53,6 +53,8 @@ export default {
           'linear-gradient(135deg, rgb(var(--color-accent)) 0%, rgb(var(--color-accent-2)) 100%)',
         'gradient-surface':
           'linear-gradient(180deg, rgb(var(--color-surface-2)) 0%, rgb(var(--color-surface)) 100%)',
+        'gradient-glow':
+          'radial-gradient(60% 100% at 50% 0%, rgb(var(--color-glow) / 0.3) 0%, transparent 70%)',
         'gradient-hero':
           'radial-gradient(120% 140% at 0% 0%, rgb(var(--color-glow) / 0.28) 0%, transparent 60%)',
       },

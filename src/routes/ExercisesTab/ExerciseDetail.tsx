@@ -75,10 +75,10 @@ function HistoryPanel({ exercise }: { exercise: Exercise }) {
           <li key={session.workoutId}>
             <Link
               to={`/history/${session.workoutId}`}
-              className="block min-h-tap rounded-card border border-border bg-surface p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+              className="block min-h-tap rounded-card bg-surface shadow-card ring-1 ring-border/50 p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >
               <div className="mb-2 flex items-center justify-between gap-2">
-                <p className="text-body font-semibold">
+                <p className="font-display text-title-sm font-bold tracking-wide">
                   {formatWorkoutDate(session.startedAt, now)} · {session.workoutName}
                 </p>
                 {session.hasPR && <PrIcon />}
@@ -189,7 +189,7 @@ function Detail({ exercise, used }: { exercise: Exercise; used: boolean }) {
       />
       <div className="flex flex-col gap-4 p-4">
         {exercise.archived && (
-          <div className="flex items-center justify-between gap-3 rounded-card border border-border bg-surface-2 p-3">
+          <div className="flex items-center justify-between gap-3 rounded-card bg-surface-2 p-3 shadow-card ring-1 ring-border/50">
             <p className="text-body-sm">Archived. Hidden from the library and picker.</p>
             <Button
               variant="secondary"
@@ -208,7 +208,7 @@ function Detail({ exercise, used }: { exercise: Exercise; used: boolean }) {
           </p>
           <p className="text-body-sm text-secondary">{typeLabel}</p>
           <p>
-            <span className="rounded-control border border-border px-2 py-0.5 text-caption font-semibold">
+            <span className="rounded-full bg-surface-3 px-2 py-0.5 text-caption font-semibold">
               {exercise.isCustom ? 'Custom' : 'Built-in'}
             </span>
           </p>

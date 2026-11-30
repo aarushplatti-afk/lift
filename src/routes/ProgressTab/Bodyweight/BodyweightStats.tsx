@@ -40,11 +40,13 @@ export function BodyweightStats({
           label="Current"
           value={formatWeight(latest.value, unit, withUnit)}
           detail={formatRelativeDay(latest.t, now)}
+          icon="scale"
         />
         <StatTile
           label={`Change · ${fellBack ? 'All' : range}`}
           value={changeValue}
           detail={changeDetail}
+          icon="trend"
         />
       </div>
       <div className="grid grid-cols-3 gap-2">

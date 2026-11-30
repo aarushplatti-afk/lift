@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Card } from '../../components/ui/Card';
 import { StatTile } from '../../components/ui/StatTile';
 import { TrophyIcon } from '../../components/workout/TrophyIcon';
 import { SaveAsTemplateDialog } from '../../components/workout/SaveAsTemplateDialog';
@@ -75,13 +76,25 @@ export function Summary() {
     <>
       <Header title={workout.name} />
       <main className="flex flex-col gap-4 px-4 py-4">
-        <div className="flex gap-2">
-          <StatTile label="Duration" value={duration} />
-          <StatTile label="Total volume" value={volume} />
-          <StatTile label="Sets" value={String(completedSetCount(workout, types))} />
-        </div>
+        <Card variant="hero" className="flex flex-col gap-3">
+          <p className="font-display text-display font-bold uppercase leading-none tracking-wide">
+            Workout complete
+          </p>
+          <div className="flex gap-2">
+            <StatTile label="Duration" value={duration} icon="timer" />
+            <StatTile label="Total volume" value={volume} icon="bolt" />
+            <StatTile
+              label="Sets"
+              value={String(completedSetCount(workout, types))}
+              icon="dumbbell"
+            />
+          </div>
+        </Card>
         <section aria-labelledby="pr-heading" className="flex flex-col gap-2">
-          <h2 id="pr-heading" className="text-title-sm font-semibold">
+          <h2
+            id="pr-heading"
+            className="px-1 font-display text-title font-bold uppercase leading-none tracking-wide"
+          >
             Personal records
           </h2>
           {prs.length === 0 ? (
@@ -91,7 +104,7 @@ export function Summary() {
               {prs.map((r) => (
                 <li
                   key={r.key}
-                  className="flex min-h-[44px] items-center gap-2 rounded-control border border-border bg-surface px-3 text-body tabular-nums"
+                  className="flex min-h-[44px] items-center gap-2 rounded-card bg-pr-gold/10 px-3 py-2 text-body tabular-nums shadow-card ring-1 ring-pr-gold/30"
                 >
                   <TrophyIcon />
                   <span>{r.text}</span>

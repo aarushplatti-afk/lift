@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { TrophyIcon } from '../../components/workout/TrophyIcon';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { listCompletedWorkouts } from '../../db/repos/workouts';
 import { useLiveQuery } from '../../hooks/useLiveQuery';
@@ -33,10 +34,15 @@ export function RecordsPanel({ exercise }: { exercise: Exercise }) {
         <li key={card.key}>
           <Link
             to={`/history/${card.entry.workoutId}`}
-            className="block min-h-tap rounded-card border border-border bg-surface p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            className="block min-h-tap rounded-card bg-surface shadow-card ring-1 ring-border/50 p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <p className="text-body-sm text-secondary">{card.label}</p>
-            <p className="text-title-sm font-semibold tabular-nums">{card.value}</p>
+            <p className="mb-1 flex items-center gap-1 text-caption font-medium uppercase tracking-wider text-secondary">
+              <TrophyIcon size={16} />
+              {card.label}
+            </p>
+            <p className="font-display text-stat font-bold leading-none tabular-nums">
+              {card.value}
+            </p>
             <p className="text-body-sm text-secondary tabular-nums">
               {formatSetDetail(card.entry.set, exercise.type, unit)} ·{' '}
               {formatShortDate(card.entry.startedAt, now)}
