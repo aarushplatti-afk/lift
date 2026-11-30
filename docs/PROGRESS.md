@@ -1,6 +1,6 @@
 # Lift — Progress Log
 
-Last updated: 2026-11-15. Milestone: M10 Hardening (v1 candidate, version 1.0.0). Branch: `m10-hardening`.
+Last updated: 2026-11-30. Milestone: M11 Premium UI (Athletic dark). Branch: `m11-premium-ui`.
 
 ## Done
 - Step 0: repo created, PRD moved to docs/PRD.md, Claude Code config (CLAUDE.md, agents, settings, commands).
@@ -118,6 +118,30 @@ Last updated: 2026-11-15. Milestone: M10 Hardening (v1 candidate, version 1.0.0)
 - 10.3c measured 2026-11-15 (`npm run build` then `npm run size`): initial JS 196.5 kB gz against the 250 kB budget. Entry 155.6 kB; preloaded chunks 40.9 kB (one 33.8 kB `settings-*.js` chunk plus six smaller). New screens are `lazy()`.
 - 10.5 README rewritten to the spec §6 sections; `package.json` and `package-lock.json` version 1.0.0; this log.
 - 10.6 §17 audit: pending (code-reviewer).
+
+### M11 — Premium UI (Athletic dark, branch `m11-premium-ui`)
+- Done:
+  - Owner asked for a premium feel (2026-11-30) and chose "Athletic dark", bundled Inter and a display font, and the ui-ux-pro-max skill (github.com/nextlevelbuilder/ui-ux-pro-max-skill). The skill was run from a scratch copy because installing into `.claude/` was blocked by the harness. Its fitness recommendation: energy orange with Barlow Condensed.
+  - Commits: `497185f` (design foundations, fonts, Icon set, kit restyle, Workout home and active workout), `2544385` (History, Progress and charts, Exercises, Settings, sign-in, reset and welcome, summary and banners), `d920afd` (stat tile fit, compact volume, non-colour tab bar, contrast composites, week strip refresh). Diff vs `main`: 92 files, +1599 / −639.
+  - Shared Icon set (`src/components/ui/Icon.tsx`), kit restyle, all screens restyled.
+  - "This week" strip on Workout home, driven by the pure `weekSummary` in `src/lib/calc/week.ts`.
+  - Branded `AuthShell` for sign-in, reset and welcome.
+  - Chart area gradients (`src/components/charts/AreaGradient.tsx`).
+- Decisions:
+  - Tokens (`src/styles/tokens.css`): dark accent 249 115 22, light accent 175 52 5. Deeper near-black surfaces (dark bg 8 8 10, surface 18 18 22, surface-2 26 26 32) plus a new `surface-3`. `pr-gold` moved to yellow (dark 250 204 21) so it stays distinct from the orange accent.
+  - New owner-approved dependencies: `@fontsource-variable/inter` and `@fontsource/barlow-condensed`, latin only. Inter variable and Barlow 700 only. About 70 kB woff2, precached through the `woff2` entry in the workbox `globPatterns`. Only weights used on the first screen may be added, because other weights are not cached offline.
+  - Stat tiles use container queries (`cqi`) so numbers fit.
+  - Summary and WorkoutDetail volume tiles use the compact format (e.g. 132.3k lb).
+  - Accent-tint alpha 0.12 and auth glow alpha 0.22, for contrast.
+  - The contrast test covers composites, not only solid tokens.
+  - `backdrop-filter` only on fixed bars and sheets.
+  - Initial JS 200.3 kB gz (budget 250 kB).
+- Known limitations (M11):
+  - At 150% text (beyond the 130% target), stat tiles can break numbers mid-value.
+  - The welcome sheet renders in dark for brand-new accounts until the theme setting applies.
+  - `formatVolumeCompact` shows values of 1,000,000 and above as e.g. "1234.6k".
+  - WeekStrip loads all completed workouts (fine at current scale).
+  - The `useNow` visibilitychange refresh has no dedicated unit test.
 
 ## In progress
 - M10 10.6 §17 audit (code-reviewer), then PR to `main`, merge, deploy, device checks and Lighthouse. See owner to-dos below.
