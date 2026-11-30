@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { BottomSheet } from '../../components/ui/BottomSheet';
+import { Icon } from '../../components/ui/Icon';
 import { ListRow } from '../../components/ui/ListRow';
 import { SearchInput } from '../../components/ui/SearchInput';
 import type { TrainedExercise } from '../../lib/calc/records';
@@ -52,12 +53,13 @@ export function ExerciseSelector({
         onClick={() => {
           setOpen(true);
         }}
-        className="flex min-h-tap w-full items-center justify-between gap-2 rounded-control border border-border bg-surface px-4 text-left text-body font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        className="flex min-h-tap w-full items-center justify-between gap-3 rounded-card bg-surface px-4 text-left text-body font-semibold shadow-card ring-1 ring-border/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
       >
-        <span className="truncate">{name}</span>
-        <span aria-hidden="true" className="text-secondary">
-          ▾
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-accent-tint text-accent">
+          <Icon name="dumbbell" size={18} />
         </span>
+        <span className="min-w-0 flex-1 truncate">{name}</span>
+        <Icon name="chevron-down" size={20} className="shrink-0 text-secondary" />
       </button>
       <BottomSheet open={open} title="Choose exercise" onClose={close}>
         <div className="flex flex-col gap-2">
@@ -94,7 +96,7 @@ export function ExerciseSelector({
             <section aria-labelledby="not-logged-heading">
               <h3
                 id="not-logged-heading"
-                className="pt-2 text-caption font-semibold uppercase text-secondary"
+                className="pt-2 text-caption font-semibold uppercase tracking-wider text-secondary"
               >
                 Not logged yet
               </h3>

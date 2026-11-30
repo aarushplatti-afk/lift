@@ -1,8 +1,18 @@
-import { useMemo } from 'react';
-import { CartesianGrid, ComposedChart, Line, Tooltip, XAxis, YAxis } from 'recharts';
+import { useId, useMemo } from 'react';
+import {
+  Area,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  ReferenceDot,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { useElementWidth } from '../../hooks/useElementWidth';
 import { xDomain, yAxis } from '../../lib/calc/axis';
 import type { Point } from '../../lib/calc/series';
+import { AreaGradient } from './AreaGradient';
 import { ChartTooltip } from './ChartTooltip';
 import type { TooltipText } from './ChartTooltip';
 import { formatTick, prefersReducedMotion, xTicks, Y_AXIS_WIDTH } from './chartAxis';
@@ -36,6 +46,7 @@ export function LineChart({
   ariaLabel,
 }: LineChartProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
+  const gradientId = `lift-area-${useId().replace(/:/g, '')}`;
   const axes = useMemo(() => {
     const domain = xDomain(data.map((d) => d.t));
     return {
@@ -51,6 +62,7 @@ export function LineChart({
   const dotR = data.length > 150 ? 2 : 3;
   const animate = !prefersReducedMotion();
   const mutable = useMemo(() => [...data], [data]);
+  const latest = data[data.length - 1];
 
   return (
     <div ref={ref} className="lift-chart w-full" style={{ height }}>
@@ -63,7 +75,8 @@ export function LineChart({
           margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
           accessibilityLayer
         >
-          <CartesianGrid vertical={false} />
+          <AreaGradient id={gradientId} />
+          <CartesianGrid vertical={false} strokeDasharray="3 5" />
           <XAxis
             dataKey="t"
             type="number"
@@ -94,6 +107,18 @@ export function LineChart({
               />
             )}
           />
+          {data.length >= 2 ? (
+            <Area
+              type="monotone"
+              dataKey="y"
+              stroke="none"
+              fill={`url(#${gradientId})`}
+              activeDot={false}
+              isAnimationActive={animate}
+              animationDuration={200}
+              animationEasing="ease-out"
+            />
+          ) : null}
           <Line
             type={data.length >= 2 ? 'monotone' : 'linear'}
             dataKey="y"
@@ -105,6 +130,12 @@ export function LineChart({
             animationDuration={200}
             animationEasing="ease-out"
           />
+          {latest ? (
+            <>
+              <ReferenceDot x={latest.t} y={latest.y} r={10} className="lift-chart-halo" />
+              <ReferenceDot x={latest.t} y={latest.y} r={5} className="lift-chart-latest" />
+            </>
+          ) : null}
         </ComposedChart>
       ) : null}
     </div>

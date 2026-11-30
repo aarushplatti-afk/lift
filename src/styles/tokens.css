@@ -1,33 +1,48 @@
 :root {
   color-scheme: dark;
-  --color-bg: 11 11 15;
-  --color-surface: 21 21 27;
-  --color-surface-2: 30 30 38;
-  --color-border: 42 42 52;
-  --color-text-primary: 244 244 246;
-  --color-text-secondary: 154 154 168;
-  --color-accent: 79 140 255;
-  --color-on-accent: 11 11 15;
+  --color-bg: 8 8 10;
+  --color-surface: 18 18 22;
+  --color-surface-2: 26 26 32;
+  --color-surface-3: 36 36 44;
+  --color-border: 46 46 56;
+  --color-text-primary: 245 245 247;
+  --color-text-secondary: 160 160 174;
+  --color-accent: 249 115 22;
+  --color-accent-2: 251 146 60;
+  --color-on-accent: 15 15 18;
+  --color-glow: 249 115 22;
   --color-success: 52 199 89;
-  --color-danger: 255 69 58;
+  --color-danger: 255 85 75;
   --color-warning: 255 176 32;
-  --color-pr-gold: 255 200 61;
+  --color-pr-gold: 250 204 21;
   --radius-card: 16px;
   --radius-control: 12px;
+  --radius-hero: 24px;
+  --shadow-ink: 0 0 0;
+  --shadow-ink-alpha: 0.5;
+  --highlight: 255 255 255;
+  --highlight-alpha: 0.06;
 }
 
 :root:not(.dark) {
   color-scheme: light;
-  --color-bg: 245 245 247;
+  --color-bg: 250 248 245;
   --color-surface: 255 255 255;
-  --color-surface-2: 238 238 242;
-  --color-border: 228 228 234;
-  --color-text-primary: 17 17 20;
-  --color-text-secondary: 94 94 108;
-  --color-accent: 29 78 216;
+  --color-surface-2: 243 240 236;
+  --color-surface-3: 232 228 221;
+  --color-border: 226 221 214;
+  --color-text-primary: 24 20 17;
+  --color-text-secondary: 94 86 78;
+  --color-accent: 175 52 5;
+  --color-accent-2: 200 72 8;
   --color-on-accent: 255 255 255;
-  --color-success: 21 122 48;
-  --color-danger: 209 36 26;
-  --color-warning: 146 90 0;
-  --color-pr-gold: 138 100 0;
+  --color-glow: 194 65 12;
+  --color-success: 18 110 40;
+  --color-danger: 190 28 20;
+  --color-warning: 130 78 0;
+  --color-pr-gold: 120 84 0;
+  --shadow-ink: 60 40 20;
+  --shadow-ink-alpha: 0.12;
+  --highlight: 255 255 255;
+  --highlight-alpha: 0.9;
 }

@@ -1,6 +1,7 @@
 import { Component, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useBackupExport } from '../hooks/useBackupExport';
+import { AuthShell } from './ui/AuthShell';
 import { Button } from './ui/Button';
 import { useToastStore } from './ui/toastStore';
 
@@ -35,12 +36,8 @@ function ErrorFallback({ error }: { error: Error }) {
   };
 
   return (
-    <main
-      role="alert"
-      className="pt-safe pb-safe pl-safe pr-safe mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 px-4"
-    >
-      <h1 className="text-title font-bold">Something went wrong</h1>
-      <p className="text-body text-secondary">
+    <AuthShell title="Something went wrong" role="alert">
+      <p className="text-center text-body text-secondary">
         Your data is saved on this device. Export a backup if you want a copy, then reload.
       </p>
       {showText ? (
@@ -50,7 +47,7 @@ function ErrorFallback({ error }: { error: Error }) {
           aria-label="Error details"
           value={text}
           rows={6}
-          className="w-full rounded-control border border-border bg-surface-2 p-2 text-[max(16px,1rem)] text-primary"
+          className="w-full rounded-control bg-surface-2 p-2 ring-1 ring-border/60 text-[max(16px,1rem)] text-primary"
         />
       ) : null}
       <Button
@@ -80,7 +77,7 @@ function ErrorFallback({ error }: { error: Error }) {
       >
         Reload
       </Button>
-    </main>
+    </AuthShell>
   );
 }
 

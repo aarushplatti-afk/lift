@@ -3,6 +3,7 @@ import { SignInScreen, type AuthMode } from '../routes/SignIn/SignInScreen';
 import { useAuthStore } from '../store/auth';
 import { useSyncStore } from '../store/sync';
 import { PASSWORD_MIN_LENGTH, requestPasswordReset, signIn, signUp } from '../sync/auth';
+import { AuthShell } from './ui/AuthShell';
 import { Button } from './ui/Button';
 
 const DIFFERENT_ACCOUNT_WARNING =
@@ -10,10 +11,9 @@ const DIFFERENT_ACCOUNT_WARNING =
 
 function CenteredMessage({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <main className="pt-safe pb-safe mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 px-4">
-      <h1 className="text-title font-bold">{title}</h1>
+    <AuthShell title={title} wordmark={title === 'Lift'}>
       {children}
-    </main>
+    </AuthShell>
   );
 }
 

@@ -10,10 +10,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent',
-  secondary: 'bg-surface-2 text-primary border border-border',
-  ghost: 'bg-transparent text-accent',
-  danger: 'bg-danger text-on-accent',
+  primary: 'bg-gradient-accent text-on-accent shadow-glow disabled:shadow-none',
+  secondary: 'bg-surface-3 text-primary shadow-card',
+  ghost: 'bg-transparent text-accent active:bg-accent-tint',
+  danger: 'bg-danger text-on-accent shadow-card',
 };
 
 const sizes: Record<Size, string> = {
@@ -32,7 +32,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:opacity-80 disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-[transform,opacity,background-color] duration-fast ease-out-expo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:opacity-90 motion-safe:active:scale-[0.98] disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...rest}
     />
   );

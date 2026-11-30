@@ -21,6 +21,7 @@ import { useSettingsStore } from '../../store/settings';
 import type { Workout } from '../../types/domain';
 import { useFinishFlow } from './FinishFlow';
 import { toExerciseTypes, useExerciseMap } from './useExerciseMap';
+import { Icon } from '../../components/ui/Icon';
 
 const EMPTY_TYPES: ExerciseTypes = new Map();
 const EMPTY_PREVIOUS: Map<string, Workout> = new Map();
@@ -54,7 +55,7 @@ function WorkoutTitle({ name }: { name: string }) {
       onKeyDown={(e) => {
         if (e.key === 'Enter') e.currentTarget.blur();
       }}
-      className="min-h-tap min-w-0 flex-1 truncate rounded-control bg-transparent px-2 text-[max(16px,1rem)] font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      className="min-h-tap min-w-0 flex-1 truncate rounded-control bg-transparent px-2 text-[max(16px,1rem)] font-bold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     />
   );
 }
@@ -62,7 +63,10 @@ function WorkoutTitle({ name }: { name: string }) {
 function Elapsed({ startedAt }: { startedAt: number }) {
   const now = useNow();
   return (
-    <span aria-label="Elapsed time" className="shrink-0 text-body-sm tabular-nums text-secondary">
+    <span
+      aria-label="Elapsed time"
+      className="shrink-0 font-display text-title font-bold leading-none tabular-nums text-secondary"
+    >
       {formatElapsed(elapsedMs(startedAt, now))}
     </span>
   );
@@ -117,7 +121,7 @@ export function ActiveWorkout() {
 
   return (
     <>
-      <header className="pt-safe pl-safe pr-safe sticky top-0 z-10 border-b border-border bg-bg">
+      <header className="pt-safe pl-safe pr-safe sticky top-0 z-10 border-b border-border/60 bg-bg/80 backdrop-blur-xl">
         <div className="flex min-h-[56px] items-center gap-1 px-2">
           <IconButton
             aria-label="Minimize workout"
@@ -130,19 +134,7 @@ export function ActiveWorkout() {
                 });
             }}
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 9l6 6 6-6" />
-            </svg>
+            <Icon name="chevron-down" />
           </IconButton>
           <WorkoutTitle name={workout.name} />
           <Elapsed startedAt={workout.startedAt} />

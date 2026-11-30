@@ -26,7 +26,7 @@ function StartWorkoutAction() {
   return (
     <Link
       to="/"
-      className="inline-flex min-h-tap items-center justify-center rounded-control bg-accent px-4 text-body font-semibold text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="inline-flex min-h-tap items-center justify-center rounded-control bg-gradient-accent px-4 text-body font-semibold text-on-accent shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       Start a workout
     </Link>

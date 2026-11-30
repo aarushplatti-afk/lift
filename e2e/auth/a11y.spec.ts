@@ -1,6 +1,16 @@
+import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
-import { createUser, hasSupabase, mainNav, openSettings, SKIP_REASON, signInUi } from './helpers';
+import {
+  createUser,
+  hasSupabase,
+  insertRemoteWorkouts,
+  mainNav,
+  openSettings,
+  readRemoteExercises,
+  SKIP_REASON,
+  signInUi,
+} from './helpers';
 
 test.skip(!hasSupabase, SKIP_REASON);
 
@@ -103,4 +113,84 @@ test('welcome sheet has named controls, fits at 130% text, and honours reduced m
   }
   await sheet.getByRole('button', { name: 'Skip' }).click();
   await expect(sheet).toHaveCount(0);
+});
+
+test('stat tile values fit their tiles at 130% text on home, summary and detail', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const user = await createUser('a11y-stats');
+  await signInUi(page, user);
+  await page.waitForTimeout(3000);
+  let benchId = '';
+  await expect
+    .poll(
+      async () => {
+        benchId =
+          (await readRemoteExercises(user)).find((e) => e.name === 'Barbell Bench Press')?.id ?? '';
+        return benchId !== '';
+      },
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+
+  const workoutId = randomUUID();
+  const startedAt = Date.now() - 83 * 60_000;
+  await insertRemoteWorkouts(user, [
+    {
+      id: workoutId,
+      name: 'Heavy day',
+      started_at: new Date(startedAt).toISOString(),
+      ended_at: new Date(startedAt + 83 * 60_000).toISOString(),
+      status: 'completed',
+      exercises: [
+        {
+          id: randomUUID(),
+          exerciseId: benchId,
+          order: 0,
+          sets: Array.from({ length: 12 }, (_, order) => ({
+            id: randomUUID(),
+            order,
+            type: 'normal' as const,
+            weightKg: 250,
+            reps: 20,
+            completed: true,
+            completedAt: startedAt,
+          })),
+        },
+      ],
+    },
+  ]);
+  await openSettings(page);
+  await page.getByRole('button', { name: 'Sync now' }).click();
+  await expect(page.getByText('Pending changes')).toBeVisible();
+  await page.getByRole('button', { name: 'Back' }).click();
+  await page.addStyleTag({ content: 'html { font-size: 130% }' });
+
+  async function expectValuesFit(label: string): Promise<void> {
+    const values = page.locator('[data-stat-value]');
+    await expect(values.first()).toBeVisible();
+    const overflowing = await values.evaluateAll((els) =>
+      els
+        .filter((el) => el.scrollWidth > el.clientWidth)
+        .map((el) => `${el.textContent ?? ''} ${String(el.scrollWidth)}>${String(el.clientWidth)}`),
+    );
+    expect(overflowing, `stat values overflow on ${label}`).toEqual([]);
+  }
+
+  await expect(page.locator('[data-stat-value]').nth(1)).toContainText('k', { timeout: 30_000 });
+  await expectValuesFit('Workout home');
+
+  await page.evaluate((id) => {
+    window.location.hash = `#/workout/summary/${id}`;
+  }, workoutId);
+  await expect(page.getByText('Total volume')).toBeVisible();
+  await expectValuesFit('Summary');
+
+  await page.evaluate(() => {
+    window.location.hash = '#/history';
+  });
+  await page.getByText('Heavy day').click();
+  await expect(page.getByText('Total volume')).toBeVisible();
+  await expectValuesFit('Workout detail');
 });

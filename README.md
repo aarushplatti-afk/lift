@@ -163,7 +163,7 @@ Supabase tables (all with RLS enabled and owner-only policies): `exercises`, `wo
 
 The decisions behind these are recorded in [docs/PROGRESS.md](docs/PROGRESS.md) under Decisions.
 
-- **Light accent `#1D4ED8`** (PRD: same accent in both themes). The spec's first choice, `#2563EB`, measured 4.47:1 on `surface-2`, below the 4.5:1 target. Dark theme is unchanged.
+- **Orange accent, not blue** (PRD: blue `#4F8CFF`). M11 "Athletic dark" uses orange in both themes (dark `rgb(249 115 22)`, light `rgb(175 52 5)`) and bundles Inter and Barlow Condensed instead of the system font. Tokens are in `src/styles/tokens.css`; the contrast test enforces 4.5:1.
 - **Lighthouse:** Lighthouse 12 has no PWA category. Installability is checked in DevTools (Manifest, no errors), by the offline e2e spec, and by a manual Lighthouse mobile run on the deployed URL.
 - **Open multi-user sign-up** (PRD §19.2 overrides §5.6). Every account is private through RLS.
 - **Starter templates are checked by default** in the welcome sheet.

@@ -64,7 +64,9 @@ export function LogWeightCard({ entries, unit, now, weightInputRef }: LogWeightC
 
   return (
     <Card className="flex flex-col gap-3 p-4">
-      <h2 className="text-title-sm font-semibold">Log weight</h2>
+      <h2 className="font-display text-title font-bold uppercase leading-none tracking-wide">
+        Log weight
+      </h2>
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <NumberInput

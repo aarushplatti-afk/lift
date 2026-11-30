@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Card } from '../../components/ui/Card';
 import { StatTile } from '../../components/ui/StatTile';
 import { TrophyIcon } from '../../components/workout/TrophyIcon';
 import { SaveAsTemplateDialog } from '../../components/workout/SaveAsTemplateDialog';
@@ -9,7 +10,7 @@ import { Header } from '../../components/ui/Header';
 import { getWorkout } from '../../db/repos/workouts';
 import { useLiveQuery } from '../../hooks/useLiveQuery';
 import { completedSetCount, workoutVolume } from '../../lib/calc/volume';
-import { formatDurationShort, formatSetDetail, formatWeight } from '../../lib/format';
+import { formatDurationShort, formatSetDetail, formatVolumeCompact } from '../../lib/format';
 import { useSettingsStore } from '../../store/settings';
 import type { Exercise, Unit, WorkoutExercise } from '../../types/domain';
 import { toExerciseTypes, useExerciseMap } from './useExerciseMap';
@@ -68,20 +69,32 @@ export function Summary() {
 
   const types = toExerciseTypes(exerciseMap);
   const duration = formatDurationShort((workout.endedAt ?? workout.startedAt) - workout.startedAt);
-  const volume = formatWeight(workoutVolume(workout, types), unit, { withUnit: true });
+  const volume = formatVolumeCompact(workoutVolume(workout, types), unit);
   const prs = prRows(workout.exercises, exerciseMap, unit);
 
   return (
     <>
       <Header title={workout.name} />
       <main className="flex flex-col gap-4 px-4 py-4">
-        <div className="flex gap-2">
-          <StatTile label="Duration" value={duration} />
-          <StatTile label="Total volume" value={volume} />
-          <StatTile label="Sets" value={String(completedSetCount(workout, types))} />
-        </div>
+        <Card variant="hero" className="flex flex-col gap-3">
+          <p className="font-display text-display font-bold uppercase leading-none tracking-wide">
+            Workout complete
+          </p>
+          <div className="flex gap-2">
+            <StatTile label="Duration" value={duration} icon="timer" />
+            <StatTile label="Total volume" value={volume} detail={unit} icon="bolt" />
+            <StatTile
+              label="Sets"
+              value={String(completedSetCount(workout, types))}
+              icon="dumbbell"
+            />
+          </div>
+        </Card>
         <section aria-labelledby="pr-heading" className="flex flex-col gap-2">
-          <h2 id="pr-heading" className="text-title-sm font-semibold">
+          <h2
+            id="pr-heading"
+            className="px-1 font-display text-title font-bold uppercase leading-none tracking-wide"
+          >
             Personal records
           </h2>
           {prs.length === 0 ? (
@@ -91,7 +104,7 @@ export function Summary() {
               {prs.map((r) => (
                 <li
                   key={r.key}
-                  className="flex min-h-[44px] items-center gap-2 rounded-control border border-border bg-surface px-3 text-body tabular-nums"
+                  className="flex min-h-[44px] items-center gap-2 rounded-card bg-pr-gold/10 px-3 py-2 text-body tabular-nums shadow-card ring-1 ring-pr-gold/30"
                 >
                   <TrophyIcon />
                   <span>{r.text}</span>

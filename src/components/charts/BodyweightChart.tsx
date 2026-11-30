@@ -1,5 +1,15 @@
-import { useCallback, useMemo } from 'react';
-import { CartesianGrid, ComposedChart, Line, ReferenceLine, Tooltip, XAxis, YAxis } from 'recharts';
+import { useCallback, useId, useMemo } from 'react';
+import {
+  Area,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  ReferenceDot,
+  ReferenceLine,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { useElementWidth } from '../../hooks/useElementWidth';
 import { xDomain, yAxis } from '../../lib/calc/axis';
 import type { BodyweightPoint } from '../../lib/calc/bodyweight';
@@ -7,6 +17,7 @@ import { downsample } from '../../lib/calc/series';
 import { formatShortDate, formatWeight } from '../../lib/format';
 import { toDisplay } from '../../lib/units';
 import type { Unit } from '../../types/domain';
+import { AreaGradient } from './AreaGradient';
 import { ChartTooltip } from './ChartTooltip';
 import type { TooltipText } from './ChartTooltip';
 import { formatTick, prefersReducedMotion, xTicks, Y_AXIS_WIDTH } from './chartAxis';
@@ -40,6 +51,7 @@ function truncateNote(note: string): string {
 
 export function BodyweightChart({ points, goalKg, unit, now, height }: BodyweightChartProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
+  const gradientId = `lift-area-${useId().replace(/:/g, '')}`;
 
   const data = useMemo<BodyweightDatum[]>(
     () =>
@@ -83,6 +95,7 @@ export function BodyweightChart({ points, goalKg, unit, now, height }: Bodyweigh
   const dotR = data.length > 150 ? 1.5 : 2.5;
   const animate = !prefersReducedMotion();
   const mutable = useMemo(() => [...data], [data]);
+  const latest = data[data.length - 1];
 
   const first = points[0];
   const last = points[points.length - 1];
@@ -92,7 +105,7 @@ export function BodyweightChart({ points, goalKg, unit, now, height }: Bodyweigh
       : 'Bodyweight chart, no weigh-ins';
 
   return (
-    <div>
+    <div className="rounded-card bg-surface py-3 pr-2 shadow-card ring-1 ring-border/50">
       <div ref={ref} className="lift-chart w-full" style={{ height }}>
         <p className="sr-only">{ariaLabel}</p>
         {width > 0 ? (
@@ -103,7 +116,8 @@ export function BodyweightChart({ points, goalKg, unit, now, height }: Bodyweigh
             margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
             accessibilityLayer
           >
-            <CartesianGrid vertical={false} />
+            <AreaGradient id={gradientId} />
+            <CartesianGrid vertical={false} strokeDasharray="3 5" />
             <XAxis
               dataKey="t"
               type="number"
@@ -147,6 +161,18 @@ export function BodyweightChart({ points, goalKg, unit, now, height }: Bodyweigh
                 }}
               />
             ) : null}
+            {data.length >= 2 ? (
+              <Area
+                type="monotone"
+                dataKey="trend"
+                stroke="none"
+                fill={`url(#${gradientId})`}
+                activeDot={false}
+                isAnimationActive={animate}
+                animationDuration={200}
+                animationEasing="ease-out"
+              />
+            ) : null}
             <Line
               type="linear"
               dataKey="raw"
@@ -168,6 +194,12 @@ export function BodyweightChart({ points, goalKg, unit, now, height }: Bodyweigh
                 animationDuration={200}
                 animationEasing="ease-out"
               />
+            ) : null}
+            {latest ? (
+              <>
+                <ReferenceDot x={latest.t} y={latest.trend} r={10} className="lift-chart-halo" />
+                <ReferenceDot x={latest.t} y={latest.trend} r={5} className="lift-chart-latest" />
+              </>
             ) : null}
           </ComposedChart>
         ) : null}

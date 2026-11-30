@@ -16,9 +16,11 @@ export function ChartTooltip<D>({ active, payload, isDatum, render }: ChartToolt
   if (!active || !isDatum(first)) return null;
   const text = render(first);
   return (
-    <div className="rounded-control border border-border bg-surface px-3 py-2 shadow-lg">
-      <p className="text-caption text-secondary">{text.title}</p>
-      <p className="text-body font-semibold tabular-nums text-primary">{text.value}</p>
+    <div className="rounded-control bg-surface-3/90 bg-gradient-to-b from-white/5 to-transparent px-3 py-2 shadow-raised ring-1 ring-border">
+      <p className="text-caption font-medium uppercase tracking-wider text-secondary">
+        {text.title}
+      </p>
+      <p className="font-display text-title-sm font-bold tabular-nums text-primary">{text.value}</p>
       {text.detail ? (
         <p className="text-caption tabular-nums text-secondary">{text.detail}</p>
       ) : null}

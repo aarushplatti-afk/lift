@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
+import { Icon, type IconName } from './Icon';
 
 interface ListRowProps {
   title: string;
@@ -9,6 +10,7 @@ interface ListRowProps {
   onClick?: () => void;
   checked?: boolean;
   dimmed?: boolean;
+  icon?: IconName;
 }
 
 const ROW =
@@ -22,6 +24,7 @@ export function ListRow({
   onClick,
   checked,
   dimmed = false,
+  icon,
 }: ListRowProps) {
   const isCheckbox = checked !== undefined;
   const className = `${ROW} ${dimmed ? 'opacity-60' : ''}`;
@@ -30,11 +33,21 @@ export function ListRow({
       {isCheckbox && (
         <span
           aria-hidden="true"
-          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-control border text-caption font-bold ${
-            checked ? 'border-accent bg-accent text-on-accent' : 'border-border text-transparent'
+          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors motion-safe:duration-fast ${
+            checked
+              ? 'border-transparent bg-gradient-accent text-on-accent'
+              : 'border-secondary/50 text-transparent'
           }`}
         >
-          ✓
+          <Icon name="check" size={14} strokeWidth={3} />
+        </span>
+      )}
+      {icon !== undefined && (
+        <span
+          aria-hidden="true"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-accent-tint text-accent"
+        >
+          <Icon name={icon} size={22} />
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col">

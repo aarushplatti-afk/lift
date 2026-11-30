@@ -54,16 +54,18 @@ export function StatCards({
 
   return (
     <div className="grid grid-cols-2 gap-2">
-      <StatTile label="Current best" value={bestText} />
+      <StatTile label="Current best" value={bestText} icon="trophy" />
       <StatTile
         label={`Change · ${fellBack ? 'All' : range}`}
         value={changeValue}
         detail={changeDetail}
+        icon="trend"
       />
-      <StatTile label="Workouts" value={String(workoutCount)} />
+      <StatTile label="Workouts" value={String(workoutCount)} icon="dumbbell" />
       <StatTile
         label="Last performed"
         value={lastPerformedAt === undefined ? '—' : formatRelativeDay(lastPerformedAt, now)}
+        icon="calendar"
       />
     </div>
   );

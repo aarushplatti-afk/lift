@@ -18,7 +18,7 @@ export function Dialog({ open, title, onClose, children }: DialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-bg/70 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-bg/60 p-4 backdrop-blur-sm motion-safe:animate-fade-in"
       onKeyDown={onKeyDown}
       onClick={onClose}
       role="presentation"
@@ -29,7 +29,7 @@ export function Dialog({ open, title, onClose, children }: DialogProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="w-full max-w-sm rounded-card border border-border bg-surface p-4 shadow-lg"
+        className="w-full max-w-sm rounded-xl2 bg-surface p-5 shadow-raised ring-1 ring-border/60 motion-safe:animate-dialog-in"
         onClick={(e) => {
           e.stopPropagation();
         }}

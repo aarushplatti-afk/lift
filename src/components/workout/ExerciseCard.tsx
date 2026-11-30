@@ -31,6 +31,7 @@ import type {
 } from '../../types/domain';
 import { SetRow } from './SetRow';
 import { WorkoutSetTable } from './WorkoutSetTable';
+import { Icon } from '../ui/Icon';
 
 interface ExerciseCardProps {
   we: WorkoutExercise;
@@ -185,20 +186,21 @@ export function ExerciseCard({
   };
 
   return (
-    <section aria-label={name} className="rounded-card border border-border bg-surface p-3">
+    <section
+      aria-label={name}
+      className="rounded-card bg-surface p-3 shadow-card ring-1 ring-border/50"
+    >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="min-w-0 flex-1 truncate text-title-sm font-semibold">{name}</h2>
+        <h2 className="min-w-0 flex-1 truncate font-display text-title font-bold leading-none tracking-wide">
+          {name}
+        </h2>
         <IconButton
           aria-label={`${name} options`}
           onClick={() => {
             setMenuOpen(true);
           }}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="5" cy="12" r="2" />
-            <circle cx="12" cy="12" r="2" />
-            <circle cx="19" cy="12" r="2" />
-          </svg>
+          <Icon name="more-horizontal" />
         </IconButton>
       </div>
 

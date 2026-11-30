@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { AuthShell } from '../../components/ui/AuthShell';
 import { Button } from '../../components/ui/Button';
 import { TextInput } from '../../components/ui/TextInput';
 
@@ -67,15 +68,11 @@ export function SignInScreen({
       : 'Sign in to your account';
 
   return (
-    <main className="pt-safe pb-safe mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 px-4">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-title font-bold">Lift</h1>
-        <p className="text-body text-secondary">{subtitle}</p>
-      </div>
+    <AuthShell title="Lift" subtitle={subtitle} wordmark>
       {warning ? (
         <div
           role="alert"
-          className="rounded-control border border-warning bg-surface p-3 text-body-sm"
+          className="rounded-card bg-surface p-3 text-body-sm shadow-card ring-1 ring-warning"
         >
           <strong className="font-semibold">Warning: </strong>
           {warning}
@@ -84,12 +81,15 @@ export function SignInScreen({
       {info ? (
         <p
           role="status"
-          className="rounded-control border border-border bg-surface p-3 text-body-sm"
+          className="rounded-card bg-surface p-3 text-body-sm shadow-card ring-1 ring-border/50"
         >
           {info}
         </p>
       ) : null}
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-4 rounded-xl2 bg-surface p-5 shadow-raised ring-1 ring-border/60"
+      >
         <TextInput
           label="Email"
           type="email"
@@ -170,6 +170,6 @@ export function SignInScreen({
           {signingUp || forgot ? 'Sign in' : 'Create an account'}
         </button>
       </p>
-    </main>
+    </AuthShell>
   );
 }

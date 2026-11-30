@@ -89,7 +89,7 @@ export function ExerciseChart({ points, metric, type, unit, now, height }: Exerc
       : `${label} chart, no workouts`;
 
   return (
-    <div>
+    <div className="rounded-card bg-surface py-3 pr-2 shadow-card ring-1 ring-border/50">
       <LineChart
         data={data}
         height={height}

@@ -21,8 +21,10 @@ export function EntriesList({ entries, unit, now, onEdit, onDelete }: EntriesLis
 
   return (
     <section aria-label="Weigh-ins" className="flex flex-col gap-2">
-      <h2 className="text-title-sm font-semibold">Weigh-ins</h2>
-      <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-surface">
+      <h2 className="px-1 font-display text-title font-bold uppercase leading-none tracking-wide">
+        Weigh-ins
+      </h2>
+      <ul className="divide-y divide-border/60 overflow-hidden rounded-card bg-surface shadow-card ring-1 ring-border/50">
         {visible.map((entry) => {
           const date = formatWorkoutDate(parseLocalDate(entry.date), now);
           const weight = formatWeight(entry.weightKg, unit, { withUnit: true });

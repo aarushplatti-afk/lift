@@ -14,7 +14,7 @@ export function StaleSyncBanner() {
     <div
       role="status"
       aria-label="Changes have not synced for over 24 hours"
-      className="flex flex-col gap-2 rounded-control border border-warning bg-surface-2 p-3"
+      className="flex flex-col gap-2 rounded-card bg-surface-2 p-3 shadow-card ring-1 ring-warning"
     >
       <p className="text-body-sm">
         <span aria-hidden="true">⚠ </span>

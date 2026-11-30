@@ -2,9 +2,9 @@ import { useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 
 const CHIP_BASE =
-  'min-h-tap shrink-0 whitespace-nowrap rounded-full border px-4 text-body-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
-const CHIP_ON = 'border-accent bg-accent text-on-accent';
-const CHIP_OFF = 'border-border bg-surface-2 text-secondary';
+  'min-h-tap shrink-0 whitespace-nowrap rounded-full border px-4 text-body-sm font-semibold transition-colors motion-safe:duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent';
+const CHIP_ON = 'border-transparent bg-gradient-accent text-on-accent shadow-glow-sm';
+const CHIP_OFF = 'border-border/60 bg-surface-2 text-secondary';
 
 interface ChipProps {
   selected: boolean;

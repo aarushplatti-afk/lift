@@ -80,7 +80,10 @@ export function BodyweightView() {
         height={CHART_HEIGHT}
       />
       {goalKg === undefined ? (
-        <Link to="/settings" className="self-start text-body-sm font-medium text-accent">
+        <Link
+          to="/settings"
+          className="inline-flex min-h-tap items-center self-start text-body-sm font-medium text-accent"
+        >
           Set a goal
         </Link>
       ) : null}

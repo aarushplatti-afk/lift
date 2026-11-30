@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
+import { AuthShell } from '../../components/ui/AuthShell';
 import { Button } from '../../components/ui/Button';
 import { TextInput } from '../../components/ui/TextInput';
 import { useInstallPrompt } from '../../hooks/useInstallPrompt';
@@ -25,10 +26,9 @@ type Phase =
 
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <main className="pt-safe pb-safe mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 px-4">
-      <h1 className="text-title font-bold">{title}</h1>
+    <AuthShell title={title} wordmark={title === 'Lift'}>
       {children}
-    </main>
+    </AuthShell>
   );
 }
 
@@ -167,7 +167,7 @@ export function ResetPasswordScreen({ tokens, onDone }: ResetPasswordScreenProps
         onSubmit={(e) => {
           void handleSubmit(e);
         }}
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-4 rounded-xl2 bg-surface p-5 shadow-raised ring-1 ring-border/60"
       >
         <TextInput
           label="New password"

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
 import { Dialog } from '../../components/ui/Dialog';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Header } from '../../components/ui/Header';
+import { Icon } from '../../components/ui/Icon';
 import { StatTile } from '../../components/ui/StatTile';
 import { useToastStore } from '../../components/ui/toastStore';
 import { SaveAsTemplateDialog } from '../../components/workout/SaveAsTemplateDialog';
@@ -16,7 +18,7 @@ import { setBadgeLabels } from '../../lib/calc/previous';
 import {
   formatDurationShort,
   formatSetDetail,
-  formatWeight,
+  formatVolumeCompact,
   formatWorkoutDateTime,
 } from '../../lib/format';
 import { newId } from '../../lib/ids';
@@ -60,9 +62,9 @@ function Block({ block, exercise, unit }: BlockProps) {
   const badges = setBadgeLabels(sets);
   const type = exercise?.type ?? 'weight_reps';
   return (
-    <section className="flex flex-col gap-2 rounded-card border border-border bg-surface p-3">
+    <section className="flex flex-col gap-2 rounded-card bg-surface p-3 shadow-card ring-1 ring-border/50">
       {exercise ? (
-        <h2 className="text-title-sm font-semibold">
+        <h2 className="font-display text-title font-bold leading-none tracking-wide">
           <Link
             to={`/exercises/${exercise.id}`}
             className="inline-flex min-h-tap items-center text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
@@ -71,7 +73,7 @@ function Block({ block, exercise, unit }: BlockProps) {
           </Link>
         </h2>
       ) : (
-        <h2 className="flex min-h-tap items-center text-title-sm font-semibold text-secondary">
+        <h2 className="flex min-h-tap items-center font-display text-title font-bold leading-none tracking-wide text-secondary">
           Deleted exercise
         </h2>
       )}
@@ -82,7 +84,7 @@ function Block({ block, exercise, unit }: BlockProps) {
         {sets.map((s, i) => (
           <li
             key={s.id}
-            className="flex min-h-[44px] items-center gap-3 border-t border-border text-body tabular-nums first:border-t-0"
+            className="flex min-h-[44px] items-center gap-3 border-t border-border/60 text-body tabular-nums first:border-t-0"
           >
             <span className="w-8 shrink-0 text-body-sm font-semibold text-secondary">
               {badges[i] ?? String(i + 1)}
@@ -122,7 +124,7 @@ export function WorkoutDetail() {
   const types = toExerciseTypes(exerciseMap);
   const stats = workoutStats(workout, types);
   const duration = stats.durationMs === undefined ? '—' : formatDurationShort(stats.durationMs);
-  const volume = formatWeight(stats.volumeKg, unit, { withUnit: true });
+  const volume = formatVolumeCompact(stats.volumeKg, unit);
   const blocks = [...workout.exercises].sort((a, b) => a.order - b.order);
 
   const handleRepeat = async () => {
@@ -169,14 +171,17 @@ export function WorkoutDetail() {
         }
       />
       <main className="flex flex-col gap-4 px-4 py-4">
-        <p className="text-body-sm tabular-nums text-secondary">
-          {formatWorkoutDateTime(workout.startedAt)}
-        </p>
-        <div className="flex gap-2">
-          <StatTile label="Duration" value={duration} />
-          <StatTile label="Total volume" value={volume} />
-          <StatTile label="Sets" value={String(stats.setCount)} />
-        </div>
+        <Card variant="hero" className="flex flex-col gap-3">
+          <p className="flex items-center gap-2 text-body-sm tabular-nums text-secondary">
+            <Icon name="calendar" size={18} />
+            {formatWorkoutDateTime(workout.startedAt)}
+          </p>
+          <div className="flex gap-2">
+            <StatTile label="Duration" value={duration} icon="timer" />
+            <StatTile label="Total volume" value={volume} detail={unit} icon="bolt" />
+            <StatTile label="Sets" value={String(stats.setCount)} icon="dumbbell" />
+          </div>
+        </Card>
         {workout.notes ? (
           <p className="whitespace-pre-wrap text-body text-secondary">{workout.notes}</p>
         ) : null}

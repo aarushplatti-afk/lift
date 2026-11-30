@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { Button } from '../../components/ui/Button';
+import { Icon } from '../../components/ui/Icon';
 import { useInstallPrompt } from '../../hooks/useInstallPrompt';
 import { APP_VERSION } from '../../lib/version';
 import { Row, Section } from './Section';
@@ -14,7 +15,7 @@ export function AboutSection() {
   const [helpOpen, setHelpOpen] = useState(false);
 
   return (
-    <Section title="About">
+    <Section title="About" icon="info">
       <Row label="App" value="Lift" />
       <Row label="Version" value={APP_VERSION} />
       {canPrompt ? (
@@ -36,9 +37,7 @@ export function AboutSection() {
         className="flex min-h-tap w-full items-center justify-between gap-4 rounded-control text-left text-body focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
       >
         <span>How to install</span>
-        <span aria-hidden="true" className="text-secondary">
-          ›
-        </span>
+        <Icon name="chevron-right" size={20} className="text-secondary" />
       </button>
       <StorageRows />
       {helpOpen ? (

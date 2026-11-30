@@ -6,6 +6,7 @@ import { installKeyboardHandling } from './lib/platform/keyboard';
 import { captureAuthRedirect } from './lib/authRedirect';
 import { installStorageErrorListener } from './lib/storageEvents';
 import { installViewportFix } from './lib/viewportFix';
+import './styles/fonts.css';
 import './styles/index.css';
 
 const root = document.getElementById('root');

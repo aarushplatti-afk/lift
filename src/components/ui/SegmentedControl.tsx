@@ -20,6 +20,7 @@ export function SegmentedControl<T extends string>({
   onChange,
 }: SegmentedControlProps<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const selectedIndex = options.findIndex((o) => o.value === value);
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next: number;
@@ -37,8 +38,18 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="flex rounded-control border border-border bg-surface-2 p-0.5"
+      className="relative flex rounded-control bg-surface-2 p-1 ring-1 ring-inset ring-border/60"
     >
+      {selectedIndex >= 0 && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1 left-1 rounded-[10px] bg-gradient-accent shadow-glow-sm motion-safe:transition-transform motion-safe:duration-base motion-safe:ease-out-expo"
+          style={{
+            width: `calc((100% - 0.5rem) / ${String(options.length)})`,
+            transform: `translateX(${String(selectedIndex * 100)}%)`,
+          }}
+        />
+      )}
       {options.map((opt, i) => {
         const selected = opt.value === value;
         return (
@@ -57,8 +68,8 @@ export function SegmentedControl<T extends string>({
             onKeyDown={(e) => {
               onKeyDown(e, i);
             }}
-            className={`min-h-tap flex-1 rounded-control px-3 text-body font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
-              selected ? 'bg-accent text-on-accent' : 'text-secondary'
+            className={`relative min-h-tap flex-1 rounded-[10px] px-3 text-body font-semibold transition-colors motion-safe:duration-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${
+              selected ? 'text-on-accent' : 'text-secondary'
             }`}
           >
             {opt.label}

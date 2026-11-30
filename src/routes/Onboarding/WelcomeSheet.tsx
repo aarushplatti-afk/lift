@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { InstallInstructions } from '../../components/InstallInstructions';
 import { BottomSheet } from '../../components/ui/BottomSheet';
 import { Button } from '../../components/ui/Button';
+import { Icon } from '../../components/ui/Icon';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { TextInput } from '../../components/ui/TextInput';
 import { useToastStore } from '../../components/ui/toastStore';
@@ -108,9 +109,17 @@ export function WelcomeSheet({ onDone }: WelcomeSheetProps) {
       }
     >
       <div className="flex flex-col gap-5">
-        <p className="text-body-sm text-secondary">
-          A few quick choices to get you set up. You can change them later in Settings.
-        </p>
+        <div className="relative isolate flex items-center gap-3 overflow-hidden rounded-card bg-surface-2 bg-gradient-hero p-4 ring-1 ring-border/50">
+          <span
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-gradient-accent text-on-accent shadow-glow"
+          >
+            <Icon name="dumbbell" size={26} strokeWidth={2.25} />
+          </span>
+          <p className="text-body-sm text-secondary">
+            A few quick choices to get you set up. You can change them later in Settings.
+          </p>
+        </div>
         <SegmentedControl
           label="Weight unit"
           options={UNIT_OPTIONS}
@@ -127,7 +136,7 @@ export function WelcomeSheet({ onDone }: WelcomeSheetProps) {
             setWeight(e.target.value);
           }}
         />
-        <div className="flex min-h-tap items-center gap-3">
+        <div className="flex min-h-tap items-center gap-3 rounded-control bg-surface-2 px-3 ring-1 ring-border/50">
           <input
             id={checkboxId}
             type="checkbox"
@@ -143,7 +152,9 @@ export function WelcomeSheet({ onDone }: WelcomeSheetProps) {
         </div>
         {platform !== 'standalone' ? (
           <section aria-label="Add to Home Screen" className="flex flex-col gap-2">
-            <h3 className="text-body font-semibold">Add to Home Screen</h3>
+            <h3 className="font-display text-title-sm font-bold uppercase tracking-wide">
+              Add to Home Screen
+            </h3>
             <InstallInstructions />
           </section>
         ) : null}

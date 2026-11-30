@@ -11,6 +11,8 @@ import {
   formatSetDetail,
   formatShortDate,
   formatVolume,
+  formatVolumeCompact,
+  greetingFor,
   formatWeight,
   formatWorkoutDate,
   formatWorkoutDateTime,
@@ -322,5 +324,36 @@ describe('formatBodyweightChange', () => {
 
   it('treats sub-display-precision changes as zero', () => {
     expect(formatBodyweightChange(80, 80.01, 'kg').value).toBe('0 kg');
+  });
+});
+
+describe('formatVolumeCompact', () => {
+  it('keeps small volumes whole with separators', () => {
+    expect(formatVolumeCompact(0, 'kg')).toBe('0');
+    expect(formatVolumeCompact(9999, 'kg')).toBe('9,999');
+  });
+
+  it('abbreviates from 10,000 with one decimal, dropping a trailing .0', () => {
+    expect(formatVolumeCompact(12400, 'kg')).toBe('12.4k');
+    expect(formatVolumeCompact(20000, 'kg')).toBe('20k');
+  });
+
+  it('converts to the display unit first', () => {
+    expect(formatVolumeCompact(lbToKg(12345.6), 'lb')).toBe('12.3k');
+  });
+});
+
+describe('greetingFor', () => {
+  it.each([
+    [0, 'Late night'],
+    [4, 'Late night'],
+    [5, 'Good morning'],
+    [11, 'Good morning'],
+    [12, 'Good afternoon'],
+    [17, 'Good afternoon'],
+    [18, 'Good evening'],
+    [23, 'Good evening'],
+  ])('hour %i is %s', (hour, text) => {
+    expect(greetingFor(hour)).toBe(text);
   });
 });

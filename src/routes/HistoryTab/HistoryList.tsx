@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Header } from '../../components/ui/Header';
+import { Icon } from '../../components/ui/Icon';
 import { TrophyIcon } from '../../components/workout/TrophyIcon';
 import { listCompletedWorkouts } from '../../db/repos/workouts';
 import { useLiveQuery } from '../../hooks/useLiveQuery';
@@ -35,7 +36,7 @@ function HistoryRow({ workout, types, unit }: RowProps) {
       <Link
         to={`/history/${workout.id}`}
         aria-label={`${workout.name}, ${date}${prLabel}${volumeLabel}`}
-        className="flex min-h-[72px] flex-col justify-center gap-0.5 border-b border-border px-4 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent active:bg-surface-2"
+        className="flex min-h-[72px] flex-col justify-center gap-1 rounded-card bg-surface px-4 py-3 shadow-card ring-1 ring-border/50 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent active:bg-surface-2 motion-safe:active:scale-[0.99]"
       >
         <span className="flex items-center gap-2">
           <span className="min-w-0 flex-1 truncate text-body font-semibold">{workout.name}</span>
@@ -43,19 +44,25 @@ function HistoryRow({ workout, types, unit }: RowProps) {
             <span
               role="img"
               aria-label={`${String(stats.prCount)} ${plural(stats.prCount, 'personal record', 'personal records')}`}
-              className="flex shrink-0 items-center gap-1 text-caption font-semibold tabular-nums text-pr-gold"
+              className="flex shrink-0 items-center gap-1 rounded-full bg-pr-gold/15 px-2 py-0.5 text-caption font-semibold tabular-nums text-pr-gold"
             >
-              <TrophyIcon size={16} />
-              PR
+              <TrophyIcon size={14} />
+              {stats.prCount > 1 ? `${String(stats.prCount)} PRs` : 'PR'}
             </span>
           ) : null}
         </span>
-        <span className="text-body-sm tabular-nums text-secondary">
-          {date} · {duration}
+        <span className="flex items-center gap-1.5 text-body-sm tabular-nums text-secondary">
+          <Icon name="timer" size={16} className="shrink-0" />
+          <span>
+            {date} · {duration}
+          </span>
         </span>
-        <span className="text-body-sm tabular-nums text-secondary">
-          {stats.volumeKg > 0 ? `${formatVolume(stats.volumeKg, unit)} · ` : ''}
-          {count} {plural(count, 'exercise', 'exercises')}
+        <span className="flex items-center gap-1.5 text-body-sm tabular-nums text-secondary">
+          <Icon name="bolt" size={16} className="shrink-0" />
+          <span>
+            {stats.volumeKg > 0 ? `${formatVolume(stats.volumeKg, unit)} · ` : ''}
+            {count} {plural(count, 'exercise', 'exercises')}
+          </span>
         </span>
       </Link>
     </li>
@@ -83,16 +90,16 @@ export function HistoryList() {
           description="Your finished workouts will show up here."
         />
       ) : (
-        <main>
+        <main className="flex flex-col gap-2 px-4 pb-4">
           {groups.map((g) => (
             <section key={g.key} aria-labelledby={`month-${g.key}`}>
               <h2
                 id={`month-${g.key}`}
-                className="bg-bg px-4 pb-1 pt-4 text-body-sm font-semibold uppercase text-secondary"
+                className="px-1 pb-2 pt-4 font-display text-title font-bold uppercase leading-none tracking-wide"
               >
                 {g.label}
               </h2>
-              <ul>
+              <ul className="flex flex-col gap-2">
                 {g.workouts.map((w) => (
                   <HistoryRow key={w.id} workout={w} types={types} unit={unit} />
                 ))}
